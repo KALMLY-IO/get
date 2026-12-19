@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tennis tracker</title>
+<meta name="description" content="One page for tennis players who want to get better: your next tournament, your rating, every part of your game, coaching, matches, solo practice, gym and recovery. Saves on your own device.">
+<meta name="theme-color" content="#17553a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tennis">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: one page. a green court seen from above fills the screen, a ball rallies across it. on top: next competition with a big countdown beside the focus card, one add bar, the week as seven columns, then four lists. serif italic numerals, tennis-ball yellow accent */
+  --out:#17553a;
+  --court:#2f8f55;
+  --glass:rgba(6,40,24,.55);
+  --glass2:rgba(255,255,255,.11);
+  --line:rgba(255,255,255,.26);
+  --ink:#fbfff2;
+  --mute:rgba(251,255,242,.8);
+  --ball:#e2f545;
+  --onball:#17300d;
+  --c-comp:#e2f545;
+  --c-coach:#ffffff;
+  --c-partner:#aee0ff;
+  --c-solo:#8ff0d0;
+  --c-gym:#ffc2a8;
+  --c-recovery:#d9c8ff;
+  --serif:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
+  --body:"Figtree","Avenir Next",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--out);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.4;min-height:100vh;padding:calc(22px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));-webkit-font-smoothing:antialiased;overflow-x:hidden}
+#court{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#court .surface{fill:var(--court)}
+#court .lines{fill:none;stroke:#fff;stroke-width:8;opacity:.6}
+#court .net{stroke:#fff;stroke-width:5;stroke-dasharray:3 9;opacity:.6}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:active{transform:scale(.97)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ball);outline-offset:2px;border-radius:8px}
+ul{list-style:none;margin:0;padding:0}
+.wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto}
+
+/* the ball */
+.ball{display:inline-block;width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6ffa6,#dff045 55%,#b7d21c);position:relative;overflow:hidden;box-shadow:0 .08em .25em rgba(0,0,0,.35);flex:none}
+.ball::before,.ball::after{content:"";position:absolute;top:-10%;width:100%;height:120%;border-radius:50%;border:.07em solid rgba(255,255,255,.9)}
+.ball::before{left:-72%}.ball::after{left:72%}
+#rally{position:fixed;top:52vh;left:0;width:100%;pointer-events:none;animation:rally 3.2s ease-in-out infinite alternate}
+#rally .ball{font-size:26px;animation:arc 1.6s ease-in-out infinite}
+@keyframes rally{from{transform:translateX(4vw)}to{transform:translateX(92vw)}}
+@keyframes arc{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-70px) scale(1.25)}}
+#rain{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+#rain .ball{position:absolute;top:-40px;animation:fall 2.2s cubic-bezier(.3,.1,.6,1) forwards}
+@keyframes fall{70%{transform:translateY(96vh)}82%{transform:translateY(84vh)}100%{transform:translateY(112vh)}}
+
+.top{padding:0 0 20px}
+html{scroll-behavior:smooth}
+h2{scroll-margin-top:84px}
+.jump{position:sticky;top:8px;z-index:4;display:flex;gap:2px;padding:4px;margin:0 0 16px;border-radius:999px;background:rgba(6,40,24,.86);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overflow-x:auto;scrollbar-width:none}
+.jump::-webkit-scrollbar{display:none}
+.jump a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.jump a:hover{background:var(--glass2)}
+.jump a:first-child{background:var(--ball);color:var(--onball)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,7vw,88px);line-height:.95;letter-spacing:-.025em;margin:0;text-shadow:0 2px 26px rgba(0,0,0,.3);display:flex;align-items:baseline;gap:.08em}
+h1 em{font-style:italic}
+h1 .ball{font-size:.2em;animation:drop 1.5s cubic-bezier(.3,0,.5,1) both}
+@keyframes drop{0%{transform:translateY(-4.2em)}38%{transform:translateY(0)}55%{transform:translateY(-1.5em)}72%{transform:translateY(0)}84%{transform:translateY(-.45em)}100%{transform:translateY(0)}}
+.kick{margin:0 0 8px;font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.demo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;font-size:14px}
+
+.pill{height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-weight:600;font-size:14px;white-space:nowrap}
+.pill:hover{background:rgba(255,255,255,.2)}
+.pill.go{background:var(--ball);border-color:var(--ball);color:var(--onball)}
+.pill.go:hover{background:#eeff62}
+.pill.sm{height:34px;padding:0 13px;font-size:13px}
+.chip{height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.chip:hover{background:rgba(255,255,255,.2)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--onball);border-color:var(--ink)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;align-items:stretch}
+.card{grid-column:span 12;background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:20px;min-width:0;display:flex;flex-direction:column;-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 20px 40px -24px rgba(0,0,0,.6)}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+h2{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ball);margin:0}
+.meta{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.num{font-family:var(--serif);font-style:italic;font-weight:500;line-height:.9;font-variant-numeric:lining-nums tabular-nums}
+.empty{color:var(--mute);margin:0;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;flex:none;display:inline-block}
+.t-comp{background:var(--c-comp)}.t-coach{background:var(--c-coach)}.t-partner{background:var(--c-partner)}.t-solo{background:var(--c-solo)}.t-gym{background:var(--c-gym)}.t-recovery{background:var(--c-recovery)}
+
+/* next competition */
+.next{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.count{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:150px;padding:16px 18px;border-radius:18px;background:var(--ball);color:var(--onball)}
+.count b{font-size:92px}
+.count span{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-top:6px}
+.next .what{flex:1;min-width:200px}
+.next h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3.4vw,42px);line-height:1.05;margin:0 0 6px;overflow-wrap:anywhere}
+.next p{margin:0;color:var(--mute)}
+.after{margin-top:16px;border-top:1px solid var(--line);padding-top:4px}
+
+/* fields */
+.form{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.f{display:flex;flex-direction:column;gap:5px;flex:1 1 170px;min-width:0}
+.f.sm{flex:0 1 130px}
+.f.wide{flex:2 1 260px}
+.f label,.lab{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+input[type=text],input[type=number],input[type=date],input[type=time],select{height:42px;width:100%;min-width:0;background:var(--glass2);border:1px solid var(--line);border-radius:12px;padding:0 12px;color:var(--ink)}
+select{appearance:none;-webkit-appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5l3.5 3.5 3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;background-size:12px}
+input::placeholder{color:rgba(251,255,242,.55);opacity:1}
+input:focus,select:focus{outline:0;border-color:var(--ball)}
+.stack{display:grid;gap:14px}
+
+/* week */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:var(--glass2);border-radius:14px;padding:10px;min-height:118px;min-width:0}
+.day.now{box-shadow:inset 0 0 0 2px var(--ball)}
+.day h3{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);display:flex;justify-content:space-between}
+.day.now h3{color:var(--ball)}
+.day li{display:flex;align-items:baseline;gap:6px;font-size:13px;line-height:1.3;margin-bottom:6px;overflow-wrap:anywhere}
+.day li .dot{width:8px;height:8px;transform:translateY(-1px)}
+.day .rest{font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--mute);margin-top:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+
+/* lists */
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);min-width:0}
+.row:first-child{border-top:0}
+.row .main{flex:1;min-width:0}
+.row .main b{display:block;font-weight:600;overflow-wrap:anywhere}
+.row .main small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.row .num{font-size:24px;white-space:nowrap}
+.wl{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:15px;background:var(--glass2);color:var(--mute);flex:none}
+.wl.w{background:var(--ball);color:var(--onball)}
+.act{color:var(--mute);height:30px;border-radius:999px;padding:0 9px;font-size:13px;flex:none;text-decoration:underline;text-underline-offset:3px}
+.brk{display:none}
+.row.big{flex-wrap:wrap;row-gap:2px}
+.row.big .brk{display:block;flex-basis:100%;height:0}
+.row.big .brk + .act{margin-left:20px}
+.act:hover{background:var(--glass2);color:var(--ink)}
+.sub{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:14px 0 2px}
+.sub:first-child{margin-top:0}
+.partners{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pcard{background:var(--glass2);border-radius:14px;padding:10px 14px;display:flex;align-items:baseline;gap:10px}
+.pcard b{font-weight:700}
+.pcard .num{font-size:26px}
+.pcard small{color:var(--mute);font-size:12.5px}
+.tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.tile{background:var(--glass2);border-radius:14px;padding:12px 14px;display:flex;align-items:baseline;gap:10px;min-width:0}
+.tile b{font-size:34px}
+.tile span{font-size:12.5px;color:var(--mute)}
+.feel{display:inline-flex;gap:3px;flex:none}
+.feel .ball{font-size:11px;box-shadow:none}
+.ball.off{background:var(--glass2);box-shadow:none}
+.ball.off::before,.ball.off::after{display:none}
+.skill{display:grid;grid-template-columns:150px auto minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.skill:first-child{border-top:0}
+.skill .nm b{display:block;font-weight:600}
+.skill .nm small{color:var(--mute);font-size:12.5px}
+.rate{display:flex;gap:2px}
+.rate button{font-size:20px;line-height:0;padding:3px;border-radius:50%}
+.rate button:hover .ball.off{background:rgba(255,255,255,.3)}
+.goal{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.goal:first-child{border-top:0}
+.goal input{width:20px;height:20px;accent-color:var(--ball);flex:none;margin:0}
+.goal label{flex:1;min-width:0;overflow-wrap:anywhere}
+.goal.done label{text-decoration:line-through;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rec{display:flex;align-items:baseline;gap:8px}
+.rec b{font-size:40px}
+.rec i{font-style:normal;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.foot{margin:22px 2px 0;font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.foot button{text-decoration:underline;text-underline-offset:3px}
+
+@media (max-width:960px){.s7,.s5,.s6{grid-column:span 12}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){
+  body{padding:calc(14px + env(safe-area-inset-top)) 10px calc(30px + env(safe-area-inset-bottom))}
+  .card{padding:16px}
+  .week{grid-template-columns:minmax(0,1fr)}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skill{grid-template-columns:minmax(0,1fr) auto}
+  .skill input{grid-column:1/-1}
+  .row{flex-wrap:wrap;row-gap:4px}
+  .row .main{flex:1 1 calc(100% - 24px)}
+  .row .main + *{margin-left:20px}
+  .row .brk{display:block;flex-basis:100%;height:0;margin:0}
+  .row .brk + .act{margin-left:20px}
+  .day{min-height:0;display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:start}
+  .day h3{margin:0;flex-direction:column;gap:2px}
+  .day li:last-child{margin-bottom:0}
+  .count{min-width:120px}.count b{font-size:72px}
+  #rally .ball{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#rally{display:none}}
+</style>
+</head>
+<body>
+<svg id="court" viewBox="-300 -260 2977 1617" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect class="surface" x="0" y="0" width="2377" height="1097"/>
+  <g class="lines">
+    <rect x="0" y="0" width="2377" height="1097"/>
+    <path d="M0 137H2377M0 960H2377M548.5 137V960M1828.5 137V960M548.5 548.5H1828.5M0 548.5h24M2377 548.5h-24"/>
+  </g>
+  <path class="net" d="M1188.5 -50V1147"/>
+</svg>
+<div id="rally" aria-hidden="true"><span class="ball"></span></div>
+<div id="rain" aria-hidden="true"></div>
+<main class="wrap">
+  <header class="top">
+    <p class="kick" id="kick"></p>
+    <h1><span>Game <em>on</em></span><span class="ball" aria-hidden="true"></span></h1>
+  </header>
+  <p class="demo" id="demo-bar" hidden>these are examples to show you around. <button class="pill sm" id="demo-clear" type="button">start fresh</button></p>
+
+  <nav class="jump" aria-label="jump to">
+    <a href="#h-add">+ add</a><a href="#h-next">tournaments</a><a href="#h-focus">focus</a><a href="#h-week">this week</a><a href="#h-game">my game</a><a href="#h-rating">rating</a><a href="#h-partner">partners</a><a href="#h-coach">coaching</a><a href="#h-gym">gym</a><a href="#h-rec">recovery</a><a href="#h-solo">solo</a><a href="#h-gear">racket</a>
+  </nav>
+  <div class="grid">
+    <section class="card s7" aria-labelledby="h-next">
+      <div class="hd"><h2 id="h-next">Next tournament</h2><button class="pill sm" type="button" data-add="comp">+ add a tournament</button></div>
+      <div id="next"></div>
+      <div class="after" id="comps"></div>
+    </section>
+
+    <section class="card s5" aria-labelledby="h-focus">
+      <div class="hd"><h2 id="h-focus">My focus</h2></div>
+      <div class="stack">
+        <div class="f"><label for="fo-week">this week</label><input id="fo-week" type="text" maxlength="90" placeholder="get the second serve in" autocomplete="off"></div>
+        <div class="f"><label for="fo-month">this month</label><input id="fo-month" type="text" maxlength="90" placeholder="finish points at the net" autocomplete="off"></div>
+        <div class="f"><label for="fo-body">body</label><input id="fo-body" type="text" maxlength="90" placeholder="two gym sessions, stretch after every hit" autocomplete="off"></div>
+      </div>
+      <div class="hd" style="margin-top:22px"><h2 id="h-season">My season</h2><div class="rec" id="rec"></div></div>
+      <p class="sub">season goals</p>
+      <div id="goals"></div>
+      <form class="form" id="goal-form" style="margin-top:10px">
+        <div class="f"><label for="g-text">new goal</label><input id="g-text" type="text" maxlength="80" placeholder="move up to 3.5" autocomplete="off"></div>
+        <button class="pill go">add</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="h-add" id="add-card">
+      <div class="hd"><h2 id="h-add">Add or plan something</h2><span class="meta" id="add-meta">a date in the future is a plan. a date in the past is your log.</span></div>
+      <div class="chips" id="chips"></div>
+      <form class="form" id="form">
+        <div class="f" data-for="comp gym"><label for="f-title" id="l-title">name</label><input id="f-title" type="text" maxlength="50" autocomplete="off"></div>
+        <div class="f" data-for="comp coach partner"><label for="f-who" id="l-who">with</label><input id="f-who" type="text" maxlength="40" list="who-list" autocomplete="off"></div>
+        <div class="f sm" data-for="partner"><label for="f-kind">what</label><select id="f-kind"><option value="rally">just hit</option><option value="drills">drills</option><option value="sets">practice sets</option><option value="match">match</option></select></div>
+        <div class="f sm" data-for="solo" style="flex-basis:200px"><label for="f-solo">what</label><select id="f-solo"><option>shadow swings</option><option>ball machine</option><option>wall practice</option><option>serve basket</option><option>serve targets</option><option>ball toss practice</option><option>footwork ladder</option><option>split step and movement</option><option>shoulder band work</option><option>filming my strokes</option><option>video review</option><option>visualization</option></select></div>
+        <div class="f sm" data-for="recovery" style="flex-basis:160px"><label for="f-rec">what</label><select id="f-rec"><option>stretching</option><option>mobility</option><option>foam rolling</option><option>massage</option><option>physical therapy</option><option>sauna</option><option>ice bath</option><option>rest day</option></select></div>
+        <div class="f sm" data-for="comp coach partner solo gym recovery" style="flex-basis:150px"><label for="f-date">date</label><input id="f-date" type="date"></div>
+        <div class="f sm" data-for="coach partner solo gym" style="flex-basis:110px"><label for="f-time">time</label><input id="f-time" type="time"></div>
+        <div class="f sm" data-for="score"><label for="f-won">result</label><select id="f-won"><option value="">not yet</option><option value="1">won</option><option value="0">lost</option></select></div>
+        <div class="f sm" data-for="score" style="flex-basis:150px"><label for="f-score">score</label><input id="f-score" type="text" maxlength="30" placeholder="6-4 3-6 10-7" autocomplete="off"></div>
+        <div class="f sm" data-for="coach partner solo gym" style="flex-basis:100px"><label for="f-min">minutes</label><input id="f-min" type="number" inputmode="numeric" min="5" max="600" step="5" placeholder="60"></div>
+        <div class="f sm" data-for="coach partner solo" style="flex-basis:160px"><label for="f-stroke">part of my game</label><select id="f-stroke"><option value="">not set</option></select></div>
+        <div class="f sm" data-for="score" style="flex-basis:140px"><label for="f-surface">surface</label><select id="f-surface"><option value="">not set</option><option>hard court</option><option>indoor hard</option><option>clay</option><option>grass</option></select></div>
+        <div class="f sm" data-for="comp coach partner" style="flex-basis:160px"><label for="f-feel">how i played</label><select id="f-feel"><option value="">not set</option><option value="1">1 · off day</option><option value="2">2 · not great</option><option value="3">3 · okay</option><option value="4">4 · good</option><option value="5">5 · my best</option></select></div>
+        <div class="f wide" data-for="comp coach partner solo gym recovery"><label for="f-note" id="l-note">notes</label><input id="f-note" type="text" maxlength="160" autocomplete="off"></div>
+        <div class="f sm" data-for="score" style="flex-basis:120px"><label for="f-fmt">format</label><select id="f-fmt"><option value="">singles</option><option>doubles</option><option>mixed</option></select></div>
+        <div class="f sm" data-for="score" style="flex-basis:130px"><label for="f-opp">opponent rating</label><input id="f-opp" type="text" maxlength="12" placeholder="NTRP 3.5" autocomplete="off"></div>
+        <div class="f sm" data-for="score" style="flex-basis:110px"><label for="f-fs">1st serve in %</label><input id="f-fs" type="number" inputmode="numeric" min="0" max="100"></div>
+        <div class="f sm" data-for="score" style="flex-basis:80px"><label for="f-aces">aces</label><input id="f-aces" type="number" inputmode="numeric" min="0" max="99"></div>
+        <div class="f sm" data-for="score" style="flex-basis:110px"><label for="f-df">double faults</label><input id="f-df" type="number" inputmode="numeric" min="0" max="99"></div>
+        <div class="f wide" data-for="score"><label for="f-next">next time</label><input id="f-next" type="text" maxlength="160" placeholder="what you will do differently" autocomplete="off"></div>
+        <button class="pill go" id="f-save">add</button>
+        <button class="pill" id="f-cancel" type="button" hidden>cancel</button>
+      </form>
+      <datalist id="who-list"></datalist>
+    </section>
+
+    <section class="card" aria-labelledby="h-week">
+      <div class="hd"><h2 id="h-week">This week</h2><span class="meta" id="wk-range"></span></div>
+      <div class="tiles" id="tiles"></div>
+      <div class="week" id="week"></div>
+      <div class="legend"><span><i class="dot t-comp"></i>tournament</span><span><i class="dot t-coach"></i>coaching</span><span><i class="dot t-partner"></i>hitting partner</span><span><i class="dot t-solo"></i>solo practice</span><span><i class="dot t-gym"></i>gym</span><span><i class="dot t-recovery"></i>recovery</span></div>
+    </section>
+
+    <section class="card s7" aria-labelledby="h-game">
+      <div class="hd"><h2 id="h-game">My game</h2><span class="meta">tap the balls to score yourself. write the one thing you are working on.</span></div>
+      <div id="skills"></div>
+    </section>
+    <section class="card s5" aria-labelledby="h-rating">
+      <div class="hd"><h2 id="h-rating">My rating</h2><span class="meta" id="r-meta"></span></div>
+      <div class="tiles" id="r-big" style="grid-template-columns:1fr 1fr"></div>
+      <div class="two">
+        <div class="f"><label for="r-sys">rating system</label><select id="r-sys"><option value="">not set</option><option>UTR</option><option>NTRP</option><option>WTN</option><option>KNLTB</option><option>LTA</option><option>other</option></select></div>
+        <div class="f"><label for="r-goal">rating i want</label><input id="r-goal" type="text" maxlength="14" autocomplete="off"></div>
+      </div>
+      <p class="sub">add your rating when it changes</p>
+      <form class="form" id="rating-form">
+        <div class="f sm" style="flex-basis:150px"><label for="r-date">date</label><input id="r-date" type="date"></div>
+        <div class="f sm" style="flex-basis:90px"><label for="r-s">singles</label><input id="r-s" type="text" inputmode="decimal" maxlength="8" autocomplete="off"></div>
+        <div class="f sm" style="flex-basis:90px"><label for="r-d">doubles</label><input id="r-d" type="text" inputmode="decimal" maxlength="8" autocomplete="off"></div>
+        <button class="pill go">add</button>
+      </form>
+      <div id="r-log" style="margin-top:8px"></div>
+    </section>
+
+    <section class="card s6" aria-labelledby="h-partner">
+      <div class="hd"><h2 id="h-partner">Hitting partners</h2><button class="pill sm" type="button" data-add="partner">+ add</button></div>
+      <div class="partners" id="partners"></div>
+      <div id="l-partner"></div>
+    </section>
+    <section class="card s6" aria-labelledby="h-coach">
+      <div class="hd"><h2 id="h-coach">Coaching</h2><button class="pill sm" type="button" data-add="coach">+ add</button></div>
+      <div id="l-coach"></div>
+    </section>
+    <section class="card s6" aria-labelledby="h-gym">
+      <div class="hd"><h2 id="h-gym">Gym</h2><button class="pill sm" type="button" data-add="gym">+ add</button></div>
+      <div id="l-gym"></div>
+    </section>
+    <section class="card s6" aria-labelledby="h-rec">
+      <div class="hd"><h2 id="h-rec">Recovery</h2><button class="pill sm" type="button" data-add="recovery">+ add</button></div>
+      <div id="l-recovery"></div>
+    </section>
+    <section class="card s6" aria-labelledby="h-solo">
+      <div class="hd"><h2 id="h-solo">Solo practice</h2><button class="pill sm" type="button" data-add="solo">+ add</button></div>
+      <div id="l-solo"></div>
+    </section>
+    <section class="card s6" aria-labelledby="h-gear">
+      <div class="hd"><h2 id="h-gear">Racket and shoes</h2><span class="meta" id="gear-meta"></span></div>
+      <div class="form">
+        <div class="f sm" style="flex-basis:170px"><label for="g-strung">new strings put in on</label><input id="g-strung" type="date"></div>
+        <div class="f sm"><label for="g-tension">tension</label><input id="g-tension" type="text" maxlength="14" placeholder="52 lbs" autocomplete="off"></div>
+        <div class="f"><label for="g-string">which string</label><input id="g-string" type="text" maxlength="40" autocomplete="off"></div>
+        <div class="f sm" style="flex-basis:170px"><label for="g-shoes">shoes worn since</label><input id="g-shoes" type="date"></div>
+      </div>
+    </section>
+  </div>
+
+  <p class="foot"><span id="status" role="status">saved on this device.</span><button id="bk-save" type="button">save a backup</button><button id="bk-pick" type="button">load a backup</button><input id="bk-load" type="file" accept="application/json,.json" hidden></p>
+</main>
+
+<script>
+(()=>{
+  const $=s=>document.querySelector(s);
+  const pad=n=>String(n).padStart(2,'0');
+  const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const parse=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2]);};
+  const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d);};
+  const mondayOf=s=>{const d=parse(s);d.setDate(d.getDate()-d.getDay());return iso(d);};
+  const daysTo=s=>Math.round((parse(s)-parse(today))/864e5);
+  const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const md=s=>{const d=parse(s);return MON[d.getMonth()]+' '+d.getDate();};
+  const short=s=>DOW[parse(s).getDay()]+', '+md(s);
+  const full=s=>short(s)+', '+s.slice(0,4);
+  const t12=t=>{if(!t)return '';const a=t.split(':'),hh=+a[0];return (hh%12||12)+':'+a[1]+(hh<12?' AM':' PM');};
+  const TYPES={comp:'tournament',coach:'coaching',partner:'hitting partner',solo:'solo practice',gym:'gym',recovery:'recovery'};
+  const STROKES=[['serve1','first serve'],['serve2','second serve'],['return','return'],['fh','forehand'],['bh','backhand'],['slice','slice'],['volley','volley'],['overhead','overhead'],['approach','approach and transition'],['drop','drop shot and touch'],['doubles','doubles and net play'],['feet','footwork'],['tactics','tactics'],['mental','mental game']],SN={};STROKES.forEach(x=>{SN[x[0]]=x[1];});
+  const KIND={rally:'hit',drills:'drills',sets:'practice sets',match:'match'};
+  const LS='tennis-tracker-v4';
+  const blank=()=>({entries:[],focus:{week:'',month:'',body:''},goals:[],rating:{system:'',goal:''},ratingLog:[],skills:{},gear:{strung:'',tension:'',string:'',shoes:''},demo:false});
+  const BINDS=[['#fo-week','focus','week'],['#fo-month','focus','month'],['#fo-body','focus','body'],['#r-sys','rating','system'],['#r-goal','rating','goal'],['#g-strung','gear','strung'],['#g-tension','gear','tension'],['#g-string','gear','string'],['#g-shoes','gear','shoes']];
+  const fill=r=>{const b=blank();['focus','rating','gear'].forEach(k=>{r[k]=Object.assign(b[k],r[k]);});return Object.assign(b,r);};
+  const ago=d=>{const n=-daysTo(d);return n<0?'':n<14?n+' days':Math.round(n/7)+' weeks';};
+  let state=blank(),today=iso(new Date()),type='partner',editId=null;
+  const sure={};
+
+  function h(tag,attrs){
+    const e=document.createElement(tag);
+    if(attrs)for(const k in attrs){const v=attrs[k];if(v==null||v===false)continue;
+      if(k==='class')e.className=v;else if(k==='text')e.textContent=v;
+      else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);
+      else e.setAttribute(k,v===true?'':v);}
+    for(let i=2;i<arguments.length;i++){if(arguments[i]!=null)e.append(arguments[i]);}
+    return e;
+  }
+  const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  function save(){try{localStorage.setItem(LS,JSON.stringify(state));$('#status').textContent='saved on this device.';}
+    catch(e){$('#status').textContent='this did not save. your browser storage is full or switched off.';}}
+  const commit=()=>{save();render();};
+  const when=d=>{const n=daysTo(d);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':short(d);};
+  const hasScore=()=>type==='comp'||(type==='partner'&&$('#f-kind').value==='match');
+
+  // what each thing is called in a list
+  function label(e){
+    if(e.type==='comp')return e.title||'tournament';
+    if(e.type==='coach')return 'coaching'+(e.who?' with '+e.who:'');
+    if(e.type==='partner')return (KIND[e.kind]||'hit')+(e.who?' with '+e.who:'');
+    if(e.type==='solo')return e.kind||'solo practice';
+    if(e.type==='gym')return e.title||'gym';
+    return e.kind||'recovery';
+  }
+  function detail(e){
+    const a=[when(e.date)+(e.time?' '+t12(e.time):'')];
+    if(e.type==='comp'&&e.who)a.push(e.who);
+    if(e.type!=='gym'&&e.min)a.push(e.min+' min');
+    if(e.fmt)a.push(e.fmt);
+    if(e.opp)a.push('vs '+e.opp);
+    if(e.surface)a.push(e.surface);
+    if(e.stroke&&SN[e.stroke])a.push(SN[e.stroke]);
+    if(e.note)a.push(e.note);
+    return a.join(' · ');
+  }
+  const nums=e=>[e.fs&&e.fs+'% first serves in',e.aces!=null&&e.aces!==''&&e.aces+(+e.aces===1?' ace':' aces'),e.df!=null&&e.df!==''&&e.df+(+e.df===1?' double fault':' double faults')].filter(Boolean).join(' · ');
+  function row(e){
+    const r=h('div',{class:'row'+(e.score?' big':'')},h('i',{class:'dot t-'+e.type}),h('div',{class:'main'},h('b',{text:label(e)}),h('small',{text:detail(e)}),nums(e)?h('small',{text:nums(e)}):null,e.next?h('small',{text:'next time: '+e.next}):null));
+    if(e.feel){const f=h('span',{class:'feel',role:'img','aria-label':'played '+e.feel+' out of 5'});for(let i=1;i<=5;i++)f.append(h('i',{class:'ball'+(i>e.feel?' off':'')}));r.append(f);}
+    if(e.won!=null)r.append(h('span',{class:'wl'+(e.won?' w':''),text:e.won?'W':'L',role:'img','aria-label':e.won?'won':'lost'}));
+    if(e.score)r.append(h('span',{class:'num',text:e.score}));
+    else if(e.type==='gym'&&e.min)r.append(h('span',{class:'num',text:e.min+"'"}));
+    r.append(h('i',{class:'brk'}));
+    r.append(h('button',{class:'act',type:'button',id:'e-'+e.id,text:'edit','aria-label':'edit '+label(e),onclick:()=>startEdit(e)}));
+    r.append(h('button',{class:'act',type:'button',id:'d-'+e.id,text:sure[e.id]?'sure?':'remove','aria-label':(sure[e.id]?'confirm remove ':'remove ')+label(e),
+      onclick:()=>{if(sure[e.id]){delete sure[e.id];state.entries=state.entries.filter(x=>x.id!==e.id);commit();}else{sure[e.id]=1;render();}}}));
+    return r;
+  }
+  function list(el,items,emptyText,plannedFirst){
+    el.textContent='';
+    const up=items.filter(e=>e.date>today||(e.date===today&&e.won==null&&!e.score)).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+    const done=items.filter(e=>up.indexOf(e)<0).sort((a,b)=>b.date.localeCompare(a.date));
+    if(!items.length){el.append(h('p',{class:'empty',text:emptyText}));return;}
+    if(up.length){el.append(h('p',{class:'sub',text:'coming up'}));up.slice(0,4).forEach(e=>el.append(row(e)));}
+    if(done.length){el.append(h('p',{class:'sub',text:plannedFirst||'done'}));done.slice(0,5).forEach(e=>el.append(row(e)));}
+  }
+
+  function render(){
+    const act=document.activeElement,d=parse(today),E=state.entries,of=t=>E.filter(e=>e.type===t);
+    $('#demo-bar').hidden=!state.demo;
+    $('#kick').textContent=full(today);
+
+    // next competition
+    const comps=of('comp'),up=comps.filter(e=>e.date>=today).sort((a,b)=>a.date.localeCompare(b.date)),nx=$('#next');nx.textContent='';
+    if(!up.length)nx.append(h('p',{class:'empty',text:'no tournament planned yet. add the ones you are going to play and the countdown starts here.'}));
+    else{const c=up[0],n=daysTo(c.date);
+      nx.append(h('div',{class:'next'},
+        h('div',{class:'count'},h('b',{class:'num',text:n===0?'now':String(n)}),h('span',{text:n===0?'today':n===1?'day to go':'days to go'})),
+        h('div',{class:'what'},h('h3',{text:c.title||'tournament'}),h('p',{text:full(c.date)+(c.who?' · '+c.who:'')}),c.note?h('p',{text:c.note}):null)));}
+    const cl=$('#comps');cl.textContent='';
+    const rest=up.slice(1),past=comps.filter(e=>e.date<today).sort((a,b)=>b.date.localeCompare(a.date));
+    if(up.length)cl.append(row(up[0]));
+    if(rest.length){cl.append(h('p',{class:'sub',text:'after that'}));rest.slice(0,5).forEach(e=>{const r=row(e);r.querySelector('small').textContent='in '+daysTo(e.date)+' days · '+detail(e);cl.append(r);});}
+    if(past.length){cl.append(h('p',{class:'sub',text:'played'}));past.slice(0,4).forEach(e=>cl.append(row(e)));}
+    cl.hidden=!comps.length;
+
+    // focus
+    BINDS.forEach(b=>{const el=$(b[0]);if(el!==act)el.value=state[b[1]][b[2]]||'';});
+    const res=E.filter(e=>e.won!=null&&e.date<=today),rw=res.filter(e=>e.won).length,rc=$('#rec');rc.textContent='';
+    if(res.length)rc.append(h('b',{class:'num',text:String(rw)}),h('i',{text:'won'}),h('b',{class:'num',text:String(res.length-rw)}),h('i',{text:'lost'}));
+    const gl=$('#goals');gl.textContent='';
+    if(!state.goals.length)gl.append(h('p',{class:'empty',text:'what do you want from this season? add it below and tick it when you get there.'}));
+    state.goals.forEach(g=>gl.append(h('div',{class:'goal'+(g.done?' done':'')},
+      h('input',{type:'checkbox',id:'g-'+g.id,checked:g.done,onchange:ev=>{g.done=ev.target.checked;commit();if(g.done)rain();}}),h('label',{for:'g-'+g.id,text:g.text}),
+      h('button',{class:'act',type:'button',id:'gd-'+g.id,text:sure[g.id]?'sure?':'remove','aria-label':(sure[g.id]?'confirm remove ':'remove ')+g.text,
+        onclick:()=>{if(sure[g.id]){delete sure[g.id];state.goals=state.goals.filter(x=>x.id!==g.id);commit();}else{sure[g.id]=1;render();}}}))));
+    const gm=[];if(state.gear.strung&&ago(state.gear.strung))gm.push('strings are '+ago(state.gear.strung)+' old');if(state.gear.shoes&&ago(state.gear.shoes))gm.push('shoes are '+ago(state.gear.shoes)+' old');
+    $('#gear-meta').textContent=gm.join(' · ');
+
+    // add form
+    const ch=$('#chips');ch.textContent='';
+    Object.keys(TYPES).forEach(t=>ch.append(h('button',{class:'chip',type:'button',id:'c-'+t,'aria-pressed':String(type===t),onclick:()=>{type=t;render();}},h('i',{class:'dot t-'+t}),TYPES[t])));
+    document.querySelectorAll('#form [data-for]').forEach(f=>{const k=f.dataset.for;f.hidden=k==='score'?!hasScore():k.split(' ').indexOf(type)<0;});
+    $('#l-title').textContent=type==='comp'?'tournament or league match':'what did you train';
+    $('#f-title').placeholder=type==='comp'?'USTA 3.5 league match':'legs, upper body, core';
+    $('#l-who').textContent=type==='comp'?'where':type==='coach'?'coach':'partner';
+    $('#f-who').placeholder=type==='comp'?'club or city':'name';
+    $('#l-note').textContent=type==='comp'?'notes or how it went':type==='coach'?'what you worked on':type==='partner'?'how it went':type==='solo'?'what you did':'notes';
+    $('#f-save').textContent=editId?'save changes':'add';$('#f-cancel').hidden=!editId;
+    const names=[];E.filter(e=>e.type===type&&e.who).forEach(e=>{if(names.indexOf(e.who)<0)names.push(e.who);});
+    const dl=$('#who-list');dl.textContent='';names.forEach(n=>dl.append(h('option',{value:n})));
+
+    // week
+    const wk=mondayOf(today),wv=$('#week');wv.textContent='';
+    $('#wk-range').textContent=md(wk)+' to '+md(addDays(wk,6));
+    const sofar=E.filter(e=>e.date>=wk&&e.date<=today),cm=sofar.filter(e=>e.type==='coach'||e.type==='partner').reduce((a,e)=>a+(+e.min||0),0),tl=$('#tiles');tl.textContent='';
+    [[(cm/60).toFixed(1).replace(/\.0$/,''),'hours on court'],[sofar.filter(e=>e.kind==='match'||(e.type==='comp'&&e.won!=null)).length,'matches played'],[sofar.filter(e=>e.type==='gym').length,'gym sessions'],[sofar.filter(e=>e.type==='solo').length,'times alone'],[sofar.filter(e=>e.type==='recovery').length,'times recovery']]
+      .forEach(x=>tl.append(h('div',{class:'tile'},h('b',{class:'num',text:String(x[0])}),h('span',{text:x[1]}))));
+    for(let i=0;i<7;i++){const date=addDays(wk,i),items=E.filter(e=>e.date===date).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99')),ul=h('ul');
+      items.forEach(e=>ul.append(h('li',null,h('i',{class:'dot t-'+e.type}),h('span',{text:(e.time?t12(e.time)+' ':'')+label(e)+(e.score?' '+e.score:'')}))));
+      wv.append(h('div',{class:'day'+(date===today?' now':'')},h('h3',null,h('span',{text:DOW[parse(date).getDay()]}),h('span',{text:String(parse(date).getDate())})),items.length?ul:h('span',{class:'rest',text:'free'})));}
+
+    // my game
+    const sk=$('#skills');
+    if(!(act&&act.tagName==='INPUT'&&sk.contains(act))){sk.textContent='';
+      STROKES.forEach(x=>{const k=x[0],v=state.skills[k]||{},tr=E.filter(e=>e.stroke===k&&e.date<=today).sort((a,b)=>b.date.localeCompare(a.date)),n30=tr.filter(e=>daysTo(e.date)>=-30).length,rate=h('div',{class:'rate',role:'group','aria-label':x[1]+' score'});
+        for(let i=1;i<=5;i++)rate.append(h('button',{type:'button',id:'sk-'+k+'-'+i,'aria-label':x[1]+' '+i+' out of 5','aria-pressed':String(v.score===i),
+          onclick:()=>{state.skills[k]=Object.assign({},state.skills[k],{score:v.score===i?0:i});commit();}},h('i',{class:'ball'+(i>(v.score||0)?' off':'')})));
+        sk.append(h('div',{class:'skill'},h('div',{class:'nm'},h('b',{text:x[1]}),h('small',{text:tr.length?(n30?n30+'× in 30 days · ':'')+'last '+when(tr[0].date):'not trained yet'})),rate,
+          h('input',{type:'text',id:'cue-'+k,maxlength:'90',value:v.cue||'','aria-label':x[1]+': what i am working on',placeholder:'what i am working on',autocomplete:'off',
+            onchange:ev=>{state.skills[k]=Object.assign({},state.skills[k],{cue:ev.target.value.trim()});save();},onkeydown:ev=>{if(ev.key==='Enter')ev.target.blur();}})));});}
+
+    // rating
+    const rl=state.ratingLog.slice().sort((a,b)=>b.date.localeCompare(a.date)),rb=$('#r-big');rb.textContent='';
+    if(rl.length)[['singles',rl[0].singles],['doubles',rl[0].doubles]].forEach(x=>{if(x[1])rb.append(h('div',{class:'tile'},h('b',{class:'num',text:x[1]}),h('span',{text:x[0]})));});
+    else rb.append(h('p',{class:'empty',style:'grid-column:1/-1',text:'add your rating whenever it changes and you see it move over the season.'}));
+    const first=rl[rl.length-1];$('#r-meta').textContent=rl.length>1&&first.singles&&rl[0].singles?'singles from '+first.singles+' to '+rl[0].singles+' since '+md(first.date):'';
+    const rh=$('#r-log');rh.textContent='';
+    rl.slice(0,5).forEach(x=>rh.append(h('div',{class:'row'},h('div',{class:'main'},h('b',{text:[x.singles&&'singles '+x.singles,x.doubles&&'doubles '+x.doubles].filter(Boolean).join(' · ')}),h('small',{text:full(x.date)})),
+      h('button',{class:'act',type:'button',id:'rd-'+x.id,text:sure[x.id]?'sure?':'remove','aria-label':(sure[x.id]?'confirm remove rating of ':'remove rating of ')+short(x.date),
+        onclick:()=>{if(sure[x.id]){delete sure[x.id];state.ratingLog=state.ratingLog.filter(y=>y.id!==x.id);commit();}else{sure[x.id]=1;render();}}}))));
+
+    // partners
+    const ps=of('partner'),pc=$('#partners');pc.textContent='';const pn=[];
+    ps.slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(e=>{if(e.who&&pn.indexOf(e.who)<0)pn.push(e.who);});
+    pn.slice(0,6).forEach(n=>{const v=ps.filter(e=>e.who===n&&e.date<=today),w=v.filter(e=>e.won===true).length,l=v.filter(e=>e.won===false).length,tip=(v.slice().sort((a,b)=>b.date.localeCompare(a.date)).find(e=>e.next)||{}).next;
+      pc.append(h('div',{class:'pcard'},h('b',{text:n}),w+l?h('span',{class:'num',text:w+'–'+l}):null,h('small',{text:tip?'next time: '+tip:v.length+(v.length===1?' time':' times')+' on court'})));});
+    list($('#l-partner'),ps,'add a hit or a match with a partner: who, what you did, the score if you played one, and how it went.','played');
+    list($('#l-coach'),of('coach'),'add your coaching sessions: when, with who, and afterwards what you worked on.');
+    list($('#l-gym'),of('gym'),'add your gym sessions: what you trained and for how long.');
+    list($('#l-recovery'),of('recovery'),'add stretching, mobility, massage, physical therapy, an ice bath or a rest day.');
+    list($('#l-solo'),of('solo'),'add what you do by yourself: shadow swings, the ball machine, a basket of serves, footwork, or video review.');
+
+    if(act&&act.id&&document.activeElement!==act){const e=document.getElementById(act.id);if(e)e.focus({preventScroll:true});}
+  }
+
+  function clearForm(){['#f-title','#f-who','#f-time','#f-score','#f-min','#f-note','#f-next','#f-won','#f-surface','#f-feel','#f-stroke','#f-fmt','#f-opp','#f-fs','#f-aces','#f-df'].forEach(i=>{$(i).value='';});$('#f-date').value=today;editId=null;}
+  function openAdd(t){clearForm();type=t;render();$('#add-card').scrollIntoView({behavior:'smooth',block:'center'});const first=document.querySelector('#form .f:not([hidden]) input, #form .f:not([hidden]) select');if(first)first.focus({preventScroll:true});}
+  function startEdit(e){
+    type=e.type;editId=e.id;
+    $('#f-title').value=e.title||'';$('#f-who').value=e.who||'';$('#f-date').value=e.date;$('#f-time').value=e.time||'';
+    if(e.type==='partner')$('#f-kind').value=e.kind||'rally';if(e.type==='recovery')$('#f-rec').value=e.kind||'stretching';if(e.type==='solo')$('#f-solo').value=e.kind||'shadow swings';$('#f-stroke').value=e.stroke||'';$('#f-fmt').value=e.fmt||'';$('#f-opp').value=e.opp||'';$('#f-fs').value=e.fs||'';$('#f-aces').value=e.aces==null?'':e.aces;$('#f-df').value=e.df==null?'':e.df;
+    $('#f-won').value=e.won==null?'':e.won?'1':'0';$('#f-score').value=e.score||'';$('#f-min').value=e.min||'';$('#f-note').value=e.note||'';$('#f-next').value=e.next||'';$('#f-surface').value=e.surface||'';$('#f-feel').value=e.feel||'';
+    render();$('#add-card').scrollIntoView({behavior:'smooth',block:'center'});$('#f-note').focus({preventScroll:true});
+  }
+  function rain(){const r=$('#rain');r.textContent='';
+    for(let i=0;i<18;i++){const b=h('span',{class:'ball'});b.style.left=Math.round(Math.random()*96)+'%';b.style.fontSize=(18+Math.round(Math.random()*20))+'px';b.style.animationDelay=(Math.random()*.9).toFixed(2)+'s';r.append(b);}
+    setTimeout(()=>{r.textContent='';},3600);}
+
+  $('#form').addEventListener('submit',ev=>{ev.preventDefault();
+    const v=i=>$(i).value.trim(),e={id:editId||uid(),type,date:$('#f-date').value||today,note:v('#f-note')};
+    if(type==='comp'){e.title=v('#f-title');if(!e.title){$('#f-title').focus();return;}e.who=v('#f-who');}
+    if(type==='coach'){e.who=v('#f-who');e.time=$('#f-time').value;}
+    if(type==='partner'){e.who=v('#f-who');if(!e.who){$('#f-who').focus();return;}e.kind=$('#f-kind').value;e.time=$('#f-time').value;}
+    if(type==='gym'){e.title=v('#f-title');e.time=$('#f-time').value;}
+    if(type!=='comp'&&type!=='recovery'){const m=Math.round(+$('#f-min').value);if(m>0)e.min=Math.min(600,m);}
+    if(type==='recovery')e.kind=$('#f-rec').value;
+    if(type==='solo'){e.kind=$('#f-solo').value;e.time=$('#f-time').value;}
+    if(['comp','coach','partner'].indexOf(type)>=0&&$('#f-feel').value)e.feel=+$('#f-feel').value;
+    if(['coach','partner','solo'].indexOf(type)>=0&&$('#f-stroke').value)e.stroke=$('#f-stroke').value;
+    if(hasScore()){const w=$('#f-won').value;e.won=w===''?null:w==='1';e.score=v('#f-score');e.surface=$('#f-surface').value;e.next=v('#f-next');e.fmt=$('#f-fmt').value;e.opp=v('#f-opp');['fs','aces','df'].forEach(k=>{const x=$('#f-'+k).value;if(x!=='')e[k]=Math.max(0,Math.round(+x));});}
+    const old=state.entries.find(x=>x.id===e.id),wonNow=e.won===true&&!(old&&old.won===true);
+    state.entries=state.entries.filter(x=>x.id!==e.id).concat(e);
+    const was=editId;clearForm();commit();
+    $('#status').textContent=label(e)+(was?' changed.':' added for '+when(e.date)+'.');
+    if(wonNow)rain();});
+  $('#f-cancel').addEventListener('click',()=>{clearForm();render();});
+  $('#f-kind').addEventListener('change',render);
+  document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>openAdd(b.dataset.add)));
+  BINDS.forEach(b=>{const el=$(b[0]);
+    el.addEventListener('change',()=>{state[b[1]][b[2]]=el.value.trim();commit();});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter')el.blur();});});
+  $('#goal-form').addEventListener('submit',ev=>{ev.preventDefault();const t=$('#g-text').value.trim();if(!t){$('#g-text').focus();return;}state.goals.push({id:uid(),text:t,done:false});$('#g-text').value='';commit();});
+  $('#demo-clear').addEventListener('click',()=>{state=blank();clearForm();commit();});
+  $('#bk-save').addEventListener('click',()=>{
+    const a=h('a',{href:URL.createObjectURL(new Blob([JSON.stringify(Object.assign({tennis:4},state))],{type:'application/json'})),download:'tennis-tracker-'+today+'.json'});
+    document.body.append(a);a.click();a.remove();$('#status').textContent='backup saved to your downloads.';});
+  $('#bk-pick').addEventListener('click',()=>$('#bk-load').click());
+  $('#bk-load').addEventListener('change',async e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    try{const r=JSON.parse(await f.text());if(!r||r.tennis!==4||!Array.isArray(r.entries))throw 0;delete r.tennis;state=fill(r);commit();$('#status').textContent='backup loaded.';}
+    catch(x){$('#status').textContent='that file is not a tennis tracker backup.';}
+    e.target.value='';});
+  $('#rating-form').addEventListener('submit',ev=>{ev.preventDefault();const a=$('#r-s').value.trim(),b=$('#r-d').value.trim();if(!a&&!b){$('#r-s').focus();return;}
+    state.ratingLog.push({id:uid(),date:$('#r-date').value||today,singles:a,doubles:b});$('#r-s').value='';$('#r-d').value='';commit();});
+  setInterval(()=>{const t=iso(new Date());if(t!==today){today=t;render();}},60000);
+
+  function example(){
+    const s=blank(),d=n=>addDays(today,n),A=o=>s.entries.push(Object.assign({id:uid(),note:''},o));s.demo=true;
+    s.focus={week:'second serve in, with spin, no more free points',month:'rally five balls cross-court before going for it',body:'two gym sessions, stretch after every hit'};
+    s.rating={system:'UTR',goal:'4.50'};
+    [[-170,'2.94','3.10'],[-120,'3.18','3.25'],[-75,'3.41','3.40'],[-33,'3.62','3.58'],[-6,'3.81','3.70']].forEach(x=>s.ratingLog.push({id:uid(),date:d(x[0]),singles:x[1],doubles:x[2]}));
+    s.gear={strung:d(-48),tension:'54 lbs',string:'multifilament 16g',shoes:d(-150)};
+    [['move up from NTRP 3.0 to 3.5',false],['win a singles match in the 3.5 league',false],['play three tournaments this year',false],['a full set without a double fault',false],['play my first tournament',true],['hit with someone better once a week',true]].forEach(g=>s.goals.push({id:uid(),text:g[0],done:g[1]}));
+    s.skills={serve1:{score:3,cue:'toss in front, reach up, do not rush'},serve2:{score:2,cue:'same swing with more spin, not a slow push'},return:{score:3,cue:'short backswing, just get it deep middle'},fh:{score:4,cue:'turn early, finish over the shoulder'},bh:{score:2,cue:'two hands, step in, hit through it'},slice:{score:2,cue:'high to low, keep the wrist firm'},volley:{score:2,cue:'no swing, catch it out in front'},overhead:{score:2,cue:'turn sideways and point at the ball'},approach:{score:2,cue:'come in on short balls, do not wait at the baseline'},drop:{score:1,cue:'only try it in practice for now'},doubles:{score:3,cue:'stand closer to the net, watch the returner'},feet:{score:3,cue:'split step every time she hits'},tactics:{score:2,cue:'hit to her backhand, keep it cross-court'},mental:{score:3,cue:'forget the last point, bounce the ball three times'}};
+
+    A({type:'comp',date:d(12),title:'USTA 3.5 Winter Singles',who:'Austin, TX',note:'my second tournament. 16 draw, check-in 8:30 AM. entered and paid'});
+    A({type:'comp',date:d(23),title:'USTA 3.5 league, match 1',who:'home courts',note:'line 2 doubles with Avery'});
+    A({type:'comp',date:d(44),title:'UTR Flex League, week 1',who:'Round Rock, TX',note:'one match a week for six weeks'});
+    A({type:'comp',date:d(79),title:'Club spring round robin',who:'home courts',note:'singles in the morning, mixed after lunch'});
+    A({type:'comp',date:d(-27),title:'Club fall round robin, final',who:'home courts',won:false,score:'6-4 3-6 7-10',surface:'hard court',opp:'NTRP 3.5',fs:52,aces:1,df:8,feel:3,note:'ran out of legs in the tiebreak, four double faults in the third',next:'practice tiebreaks, spin the second serve in'});
+    A({type:'comp',date:d(-55),title:'USTA 3.0 Fall Singles, round 2',who:'Austin, TX',won:false,score:'2-6 5-7',surface:'hard court',opp:'NTRP 3.0',fs:48,aces:0,df:7,feel:3,note:'nervous start, down 0-4 before i relaxed',next:'longer warm-up, play the first games safe and deep'});
+    A({type:'comp',date:d(-56),title:'USTA 3.0 Fall Singles, round 1',who:'Austin, TX',won:true,score:'6-3 7-6(4)',surface:'hard court',opp:'NTRP 3.0',fs:57,aces:1,df:4,feel:4,note:'my first tournament win. kept the ball on her backhand',next:'same plan, move forward on short balls'});
+    A({type:'comp',date:d(-90),title:'USTA 3.0 league, doubles',who:'home courts',won:true,score:'6-4 6-4',surface:'hard court',fmt:'doubles',opp:'3.0 team',fs:61,aces:0,df:3,feel:4,note:'won line 2 with Avery, good at the net',next:'call the ball earlier, talk more'});
+
+    const cn=['more spin, same toss','two hands, stepping in','punch, no swing','short backswing on fast serves','toss in front, reach up','split step and first step','coming in on short balls','cross-court until you get a short one'],cf=[4,3,3,4,3,4,3,4],cs=['serve2','bh','volley','return','serve1','feet','approach','tactics'];
+    cn.forEach((n,w)=>A({type:'coach',date:d(-5-7*w),time:'18:00',who:'Coach Dan',min:60,feel:cf[w],note:n,stroke:cs[w]}));
+    A({type:'coach',date:d(2),time:'18:00',who:'Coach Dan',min:60,note:'ask about the grip on my backhand',stroke:'bh'});
+    A({type:'coach',date:d(9),time:'18:00',who:'Coach Dan',min:60});
+    [[-13,'serve1','Saturday group clinic: serves and returns'],[-34,'volley','Saturday group clinic: net play'],[8,'','Saturday group clinic']].forEach(x=>{const o={type:'coach',date:d(x[0]),time:'09:00',who:'the club group',min:90,note:x[2]};if(x[1])o.stroke=x[1];if(x[0]<0)o.feel=4;A(o);});
+
+    [[-1,'Emma','match',true,'6-4 7-5','hard court','NTRP 3.0',58,1,4,4,'kept the ball in play, lost focus at 4-1 in the second','finish sets faster, keep the first serve in',95,''],
+     [-3,'Avery','drills',null,'','','',0,0,0,4,'cross-court forehands to 20 in a row, then volleys','',60,'volley'],
+     [-8,'Emma','match',false,'3-6 4-6','indoor hard','NTRP 3.0',46,0,9,2,'nine double faults, went for too much','spin the second serve, aim for the middle of the box',80,''],
+     [-10,'Maya','sets',null,'','','',0,0,0,3,'two tiebreaks, won one','',75,'mental'],
+     [-15,'Chloe','match',true,'6-2 6-3','hard court','NTRP 3.0',62,2,2,5,'best match so far, deep and steady','same plan, attack her second serve',65,''],
+     [-17,'Avery','rally',null,'','','',0,0,0,4,'doubles positions, serve and stay back for now','',60,'doubles'],
+     [-22,'Maya','match',false,'6-7(4) 4-6','hard court','NTRP 3.5',55,1,5,3,'up 5-3 in the first against a 3.5 and got tight','play the big points like all the others',105,''],
+     [-24,'Emma','sets',null,'','','',0,0,0,3,'one set, tried to come in on every short ball','',60,'approach'],
+     [-31,'Chloe','rally',null,'','','',0,0,0,3,'slow start, better after half an hour','',60,''],
+     [-36,'Avery','match',true,'7-5 6-4','clay','NTRP 3.0',54,0,5,4,'patient, let her make the errors','move forward on the short balls',90,''],
+     [-43,'Maya','match',false,'3-6 6-3 6-10',  'hard court','NTRP 3.5',53,1,6,4,'first set off a 3.5 player','start the tiebreak with a first serve in',100,''],
+     [-50,'Emma','rally',null,'','','',0,0,0,4,'forehand felt good and deep','',75,'fh']
+    ].forEach(x=>{const o={type:'partner',date:d(x[0]),who:x[1],kind:x[2],feel:x[10],note:x[11],min:x[13]};if(x[14])o.stroke=x[14];if(x[2]==='match'){o.won=x[3];o.score=x[4];o.surface=x[5];o.opp=x[6];o.fs=x[7];o.aces=x[8];o.df=x[9];o.next=x[12];}A(o);});
+    A({type:'partner',date:d(1),time:'10:00',who:'Avery',kind:'drills',min:60,stroke:'bh'});
+    A({type:'partner',date:d(4),time:'19:00',who:'Maya',kind:'match',won:null,score:'',min:90,opp:'NTRP 3.5'});
+
+    [[-2,'shadow swings',10,'bh','30 backhands in the mirror, slow, stepping in'],[-4,'serve basket',30,'serve2','one basket of second serves, counted how many went in: 31 of 50'],[-6,'wall practice',20,'fh','forehand and backhand in turns, best run 24'],[-9,'video review',15,'serve1','toss goes behind my head, no wonder'],[-11,'ball toss practice',10,'serve1','50 tosses, let it drop, should land in front'],[-13,'footwork ladder',10,'feet','in and out and side steps'],[-16,'filming my strokes',15,'serve1','phone on the fence, 20 serves from the side'],[-18,'ball machine',40,'bh','backhands only, slow feed, 150 balls'],[-21,'wall practice',20,'volley','volleys close to the wall, 3 sets of 30'],[-26,'visualization',10,'mental','walked through my routine between points'],[1,'serve basket',30,'serve2',''],[3,'shadow swings',10,'bh','']
+    ].forEach(x=>{const o={type:'solo',date:d(x[0]),kind:x[1],min:x[2],note:x[4]};if(x[3])o.stroke=x[3];A(o);});
+
+    A({type:'gym',date:d(0),time:'07:00',title:'legs and core',min:45,note:'squats, lunges, planks'});
+    for(let w=0;w<7;w++){A({type:'gym',date:d(-3-7*w),title:'upper body and shoulders',min:40,note:w%2?'':'band work for the shoulder, rows, push-ups'});if(w%3!==2)A({type:'gym',date:d(-7-7*w),title:'legs and core',min:45,note:w%3?'':'squats, side lunges, jump rope'});}
+    A({type:'gym',date:d(3),time:'07:00',title:'upper body and shoulders',min:40});
+    [[-1,'stretching','15 minutes after the match'],[-2,'foam rolling','calves and quads'],[-5,'massage','tight forearm and lower back'],[-9,'rest day',''],[-12,'stretching','hips and shoulders'],[-19,'physical therapy','sore elbow: lighter string, looser grip'],[-23,'stretching','after the long match'],[-30,'rest day',''],[2,'mobility',''],[5,'rest day','']].forEach(x=>A({type:'recovery',date:d(x[0]),kind:x[1],note:x[2]}));
+    return s;
+  }
+
+  let fresh=false;
+  try{const raw=localStorage.getItem(LS);fresh=raw===null;const r=JSON.parse(raw||'null');if(r&&typeof r==='object')state=fill(r);}catch(e){}
+  if(fresh||/[?&]demo\b/.test(location.search))state=example();
+  $('#f-date').value=today;$('#r-date').value=today;
+  STROKES.forEach(x=>$('#f-stroke').append(h('option',{value:x[0],text:x[1]})));
+  render();
+})();
+</script>
+</body>
+</html>
