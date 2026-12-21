@@ -7,8 +7,8 @@
 <meta name="description" content="Aesthetic digital planners for 2027. Plan your day, track habits and goals, on your phone and laptop. One-time payment.">
 <meta property="og:title" content="Becoming Her · 2027 digital planners">
 <meta property="og:description" content="Plan the year you become her. Digital planners that open on your phone and laptop.">
-<meta property="og:image" content="https://becomingherplan.com/shop/p-berry.jpg">
-<meta name="theme-color" content="#8c1239">
+<meta property="og:image" content="https://becomingherplan.com/shop/p-life.jpg">
+<meta name="theme-color" content="#f6dfe2">
 <link rel="icon" href="shop/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,21 @@
   --on:#fff4ea; --soft:rgba(255,244,234,.74); --acc:#ffa3c0; --gold:#ffd58a;
   --card:rgba(255,255,255,.09); --line:rgba(255,255,255,.2);
   --btn:#fff4ea; --btn-on:#5a0f2c; --frame:#2a0d22;
+}
+body[data-theme="life"]{
+  --on:#3b2f3a; --soft:#776672; --acc:#a8435e; --gold:#c98a2e;
+  --card:rgba(255,255,255,.62); --line:rgba(80,50,70,.16);
+  --btn:#a8435e; --btn-on:#fff; --frame:#3b2f3a;
+}
+body[data-theme="court"]{
+  --on:#fff6ee; --soft:rgba(255,246,238,.8); --acc:#e4f24a; --gold:#e4f24a;
+  --card:rgba(255,255,255,.1); --line:rgba(255,255,255,.22);
+  --btn:#e4f24a; --btn-on:#3b2219; --frame:#3b2219;
+}
+body[data-theme="health"]{
+  --on:#f3f1fb; --soft:rgba(243,241,251,.76); --acc:#7ee0a8; --gold:#b9a3ff;
+  --card:rgba(255,255,255,.08); --line:rgba(255,255,255,.18);
+  --btn:#f3f1fb; --btn-on:#171a2c; --frame:#0e1020;
 }
 body[data-theme="cream"]{
   --on:#2f2420; --soft:#6d5d55; --acc:#6f8050; --gold:#b8863a;
@@ -41,8 +56,11 @@ img{max-width:100%;display:block}
 .bg{position:fixed;inset:0;z-index:-2;opacity:0;transition:opacity .9s ease}
 .bg.berry{background:radial-gradient(120% 90% at 15% 0%,#a51a4b 0%,#8c1239 35%,#5a1763 70%,#3f1a6b 100%)}
 .bg.cream{background:radial-gradient(120% 90% at 15% 0%,#fbf6ef 0%,#f1e8dd 45%,#dfd2c4 100%)}
+.bg.life{background:radial-gradient(120% 90% at 15% 0%,#fdf1e8 0%,#f6dfe2 45%,#e3d3ee 100%)}
+.bg.court{background:radial-gradient(120% 90% at 15% 0%,#d9713f 0%,#b8481f 35%,#7a2f14 70%,#4a1c0c 100%)}
+.bg.health{background:radial-gradient(120% 90% at 15% 0%,#3a2f6b 0%,#241d4a 35%,#15202f 70%,#0c1a17 100%)}
 .bg.tennis{background:radial-gradient(120% 90% at 15% 0%,#2f8a4f 0%,#1f6b3c 35%,#14472a 70%,#0d2817 100%)}
-body[data-theme="berry"] .bg.berry,body[data-theme="cream"] .bg.cream,body[data-theme="tennis"] .bg.tennis{opacity:1}
+body[data-theme="berry"] .bg.berry,body[data-theme="cream"] .bg.cream,body[data-theme="tennis"] .bg.tennis,body[data-theme="life"] .bg.life,body[data-theme="court"] .bg.court,body[data-theme="health"] .bg.health{opacity:1}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
@@ -67,7 +85,7 @@ h1 em{color:var(--acc);transition:color .6s}
 .looks button:hover{transform:translateY(-1px)}
 .looks button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
 .looks button[aria-pressed="true"]{background:var(--btn);color:var(--btn-on);border-color:transparent}
-.sw-berry{background:linear-gradient(135deg,#c2285f,#5a1763)}.sw-cream{background:linear-gradient(135deg,#f6eee4,#c9a98f)}.sw-tennis{background:linear-gradient(135deg,#e4f24a,#1f6b3c)}
+.sw-berry{background:linear-gradient(135deg,#c2285f,#5a1763)}.sw-cream{background:linear-gradient(135deg,#f6eee4,#c9a98f)}.sw-life{background:linear-gradient(135deg,#f6cfd3,#a8435e)}.sw-court{background:linear-gradient(135deg,#e4f24a,#b8481f)}.sw-health{background:linear-gradient(135deg,#7ee0a8,#3a2f6b)}.sw-tennis{background:linear-gradient(135deg,#e4f24a,#1f6b3c)}
 .cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .btn{background:var(--btn);color:var(--btn-on);text-decoration:none;font-weight:600;font-size:17px;padding:16px 28px;border-radius:999px;white-space:nowrap;display:inline-block;transition:transform .15s,box-shadow .2s,background .6s,color .6s;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
 .btn:hover{transform:translateY(-2px);box-shadow:0 20px 36px -14px rgba(0,0,0,.55)}
@@ -174,8 +192,8 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
 }
 </style>
 </head>
-<body data-theme="berry">
-<div class="bg berry"></div><div class="bg cream"></div><div class="bg tennis"></div><div class="grain"></div>
+<body data-theme="life">
+<div class="bg life"></div><div class="bg court"></div><div class="bg health"></div><div class="bg berry"></div><div class="bg cream"></div><div class="bg tennis"></div><div class="grain"></div>
 
 <div class="wrap">
 
@@ -185,21 +203,21 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
 </header>
 
 <section class="hero" id="top" style="padding-top:26px">
-  <div class="ghost" id="ghost" aria-hidden="true">rich</div>
+  <div class="ghost" id="ghost" aria-hidden="true">2027</div>
 
   <div class="copy">
-    <div class="eyebrow" id="eyebrow">2027 planner · the berry look</div>
+    <div class="eyebrow" id="eyebrow">new · the 2027 life planner</div>
     <h1 id="h1">Plan the year<br>you <em>become her.</em></h1>
-    <p class="sub" id="sub">One beautiful page for your day, your habits and your goals. It opens in your browser, on your phone and your laptop.</p>
+    <p class="sub" id="sub">Your plans, habits, goals and vision board in one soft, beautiful place. Type your plans your way and it sorts them for you.</p>
 
     <div class="looks" role="group" aria-label="Choose a look">
-      <button type="button" data-look="berry" aria-pressed="true"><i class="sw-berry"></i>Berry</button>
-      <button type="button" data-look="cream" aria-pressed="false"><i class="sw-cream"></i>Cream</button>
-      <button type="button" data-look="tennis" aria-pressed="false"><i class="sw-tennis"></i>Tennis</button>
+      <button type="button" data-look="life" aria-pressed="true"><i class="sw-life"></i>Life</button>
+      <button type="button" data-look="court" aria-pressed="false"><i class="sw-court"></i>Tennis</button>
+      <button type="button" data-look="health" aria-pressed="false"><i class="sw-health"></i>Health</button>
     </div>
 
     <div class="cta">
-      <a class="btn" id="cta" href="https://buy.stripe.com/00w8wI8ghg8jeD12JZb3q00">Get Berry · $14</a>
+      <a class="btn" id="cta" href="https://buy.stripe.com/4gMeV6cwxbS3eD184jb3q03">Get Life · $19</a>
       <span class="note">One-time payment. Yours right after checkout.</span>
     </div>
   </div>
@@ -208,8 +226,8 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
     <svg class="spark a" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>
     <svg class="spark b" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>
     <svg class="spark c" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>
-    <div class="lap"><div class="bar"><b></b><b></b><b></b></div><div class="scr"><img id="desk" src="shop/berry-desk.jpg" alt="The planner open on a laptop"></div></div>
-    <div class="phone"><div class="scr"><img id="phone" src="shop/berry-phone.jpg" alt="The same planner on a phone"></div></div>
+    <div class="lap"><div class="bar"><b></b><b></b><b></b></div><div class="scr"><img id="desk" src="shop/life-desk.jpg" alt="The planner open on a laptop"></div></div>
+    <div class="phone"><div class="scr"><img id="phone" src="shop/life-phone.jpg" alt="The same planner on a phone"></div></div>
   </div>
 </section>
 
@@ -218,14 +236,14 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
 <section id="inside">
   <div class="head rise">
     <div class="eyebrow">a look inside</div>
-    <h2 class="t" id="in-h">Your whole day, <em>on one page.</em></h2>
-    <p id="in-p">Everything sits together, so you open one page in the morning and know what today is about.</p>
+    <h2 class="t" id="in-h">Your whole year, <em>in one place.</em></h2>
+    <p id="in-p">Open it in the morning and you know what today is about, and where the year is going.</p>
   </div>
   <div class="bento">
-    <figure class="tile t1 rise"><div class="im"><img id="t1" src="shop/berry-t1.jpg" alt="" loading="lazy"></div><figcaption><b id="c1b">Today's plan</b><span id="c1s">Times, tags and a week you can drag around.</span></figcaption></figure>
-    <figure class="tile rise"><div class="im"><img id="t2" src="shop/berry-t2.jpg" alt="" loading="lazy"></div><figcaption><b id="c2b">Daily progress</b><span id="c2s">One ring that fills as you go.</span></figcaption></figure>
-    <figure class="tile rise"><div class="im"><img id="t3" src="shop/berry-t3.jpg" alt="" loading="lazy"></div><figcaption><b id="c3b">Focus and mood</b><span id="c3s">A timer for deep work and a quick check-in.</span></figcaption></figure>
-    <figure class="tile w rise"><div class="im"><img id="t4" src="shop/berry-t4.jpg" alt="" loading="lazy"></div><figcaption><b id="c4b">Habits, sleep and water</b><span id="c4s">Tap to tick them off. Small things, every day.</span></figcaption></figure>
+    <figure class="tile t1 rise"><div class="im"><img id="t1" src="shop/life-t1.jpg" alt="" loading="lazy"></div><figcaption><b id="c1b">Today's plans</b><span id="c1s">Tick them off and see what is coming up.</span></figcaption></figure>
+    <figure class="tile rise"><div class="im"><img id="t2" src="shop/life-t2.jpg" alt="" loading="lazy"></div><figcaption><b id="c2b">Progress</b><span id="c2s">Plans, habits and goals in one ring.</span></figcaption></figure>
+    <figure class="tile rise"><div class="im"><img id="t3" src="shop/life-t3.jpg" alt="" loading="lazy"></div><figcaption><b id="c3b">Daily check-in</b><span id="c3s">How was today? One tap and a line.</span></figcaption></figure>
+    <figure class="tile w rise"><div class="im"><img id="t4" src="shop/life-t4.jpg" alt="" loading="lazy"></div><figcaption><b id="c4b">Habit tracker</b><span id="c4s">Tap a dot for every day you showed up.</span></figcaption></figure>
   </div>
 </section>
 
@@ -337,18 +355,39 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
 
 <div class="end rise">
   <h2 id="end-h">This is your year.</h2>
-  <a class="btn" id="cta2" href="https://buy.stripe.com/00w8wI8ghg8jeD12JZb3q00">Get Berry · $14</a>
+  <a class="btn" id="cta2" href="https://buy.stripe.com/4gMeV6cwxbS3eD184jb3q03">Get Life · $19</a>
 </div>
 
 <footer>becoming her · digital planners · <a href="https://www.instagram.com/becomingherplan/">Instagram</a></footer>
 
 </div>
 
-<div class="stick" id="stick"><span id="stick-t">The Berry look · $14</span><a class="btn" id="cta3" href="https://buy.stripe.com/00w8wI8ghg8jeD12JZb3q00">Get it</a></div>
+<div class="stick" id="stick"><span id="stick-t">The Life planner · $19</span><a class="btn" id="cta3" href="https://buy.stripe.com/4gMeV6cwxbS3eD184jb3q03">Get it</a></div>
 
 <script>
 (function(){
   var L={
+    life:{ghost:'2027',color:'#f6dfe2',eyebrow:'new · the 2027 life planner',
+      h1:'Plan the year<br>you <em>become her.</em>',
+      sub:'Your plans, habits, goals and vision board in one soft, beautiful place. Type your plans your way and it sorts them for you.',
+      cta:'Get Life · $19',stick:'The Life planner · $19',url:'https://buy.stripe.com/4gMeV6cwxbS3eD184jb3q03',end:'This is your year.',
+      inh:'Your whole year, <em>in one place.</em>',inp:'Open it in the morning and you know what today is about, and where the year is going.',
+      caps:[["Today's plans",'Tick them off and see what is coming up.'],['Progress','Plans, habits and goals in one ring.'],['Daily check-in','How was today? One tap and a line.'],['Habit tracker','Tap a dot for every day you showed up.']],
+      marq:['today','week','month','year','habits','goals','journal','vision board','life wheel','water','mood']},
+    court:{ghost:'ace',color:'#b8481f',eyebrow:'new · the tennis planner',
+      h1:'Plan the season<br>you <em>level up.</em>',
+      sub:'The page is the court. Plan your week of practice, log every match and watch your game take shape, on clay, grass or hard.',
+      cta:'Get Tennis · $24',stick:'The Tennis planner · $24',url:'https://buy.stripe.com/6oU00cdABe0bbqPfwLb3q04',end:'This is your season.',
+      inh:'Your whole game, <em>on one page.</em>',inp:'See what you planned, what you played and what to work on next.',
+      caps:[['The court','Pick clay, grass or hard and the whole page changes colour.'],['Your skills','Rate eight parts of your game.'],['Your record','Wins, win rate and streak at a glance.'],['Your week','Practice, lessons, fitness and matches, day by day.']],
+      marq:['practice plan','match log','set scores','win rate','skills radar','season goals','strings','grips','shoes','clay','grass','hard']},
+    health:{ghost:'glow',color:'#241d4a',eyebrow:'new · the health planner',
+      h1:'Feel good in<br>the body <em>you live in.</em>',
+      sub:'Sleep, movement, food and care in one calm dashboard, with rings that fill through the day.',
+      cta:'Get Health · $19',stick:'The Health planner · $19',url:'https://buy.stripe.com/dRm5kw401aNZeD1ckzb3q05',end:'This is your year.',
+      inh:'Your whole body, <em>on one page.</em>',inp:'Log it in a few taps and see how your days add up.',
+      caps:[["Today's rings",'Sleep, movement and water fill as you go.'],['Next session','Your training plan, always in sight.'],['Fueling','Meals and macros without the fuss.'],['Quick log','Sleep, water, movement and mood in seconds.']],
+      marq:['sleep','water','movement','mood','training','meals','macros','body numbers','appointments','notes']},
     berry:{ghost:'rich',color:'#8c1239',eyebrow:'2027 planner · the berry look',
       h1:'Plan the year<br>you <em>become her.</em>',
       sub:'One beautiful page for your day, your habits and your goals. It opens in your browser, on your phone and your laptop.',
@@ -366,7 +405,7 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
   };
   L.cream=Object.assign({},L.berry,{ghost:'soft',color:'#f4ede4',eyebrow:'2027 planner · the cream look',cta:'Get Cream · $14',stick:'The Cream look · $14',url:'https://buy.stripe.com/5kQaEQeEF3lxeD170fb3q01'});
 
-  var $=function(id){return document.getElementById(id)},stage=$('stage'),cur='berry',auto=true,timer;
+  var $=function(id){return document.getElementById(id)},stage=$('stage'),cur='life',auto=true,timer;
   function marq(a){var s='';for(var r=0;r<2;r++)a.forEach(function(w){s+='<span>'+w+'</span><span>✦</span>'});$('marq').innerHTML=s}
   function set(k){
     if(k===cur)return; cur=k; var d=L[k];
@@ -381,7 +420,7 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
     stage.classList.add('swap');
     setTimeout(function(){$('desk').src='shop/'+k+'-desk.jpg';$('phone').src='shop/'+k+'-phone.jpg';stage.classList.remove('swap')},350);
   }
-  marq(L.berry.marq);
+  marq(L.life.marq);
   var h=location.hash.slice(1); if(L[h]){auto=false;set(h)}
   function stop(){auto=false;clearInterval(timer)}
   document.querySelectorAll('.looks button').forEach(function(b){b.addEventListener('click',function(){stop();set(b.dataset.look)})});
@@ -389,8 +428,8 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
 
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(!calm){
-    ['cream','tennis'].forEach(function(k){['desk','phone'].forEach(function(s){new Image().src='shop/'+k+'-'+s+'.jpg'})});
-    var order=['berry','cream','tennis'];
+    ['court','health'].forEach(function(k){['desk','phone'].forEach(function(s){new Image().src='shop/'+k+'-'+s+'.jpg'})});
+    var order=['life','court','health'];
     timer=setInterval(function(){if(auto&&scrollY<200)set(order[(order.indexOf(cur)+1)%3])},6500);
     addEventListener('scroll',function(){var y=scrollY;$('ghost').style.transform='translateY('+(y*.25)+'px)'},{passive:true});
   }
