@@ -2,86 +2,181 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Becoming Her · 2027 digital planners</title>
 <meta name="description" content="Aesthetic digital planners for 2027. Plan your day, track habits and goals, on your phone and laptop. One-time payment.">
 <meta property="og:title" content="Becoming Her · 2027 digital planners">
 <meta property="og:description" content="Plan the year you become her. Digital planners that open on your phone and laptop.">
 <meta property="og:image" content="https://becomingherplan.com/shop/berry.jpg">
+<meta name="theme-color" content="#8c1239">
 <link rel="icon" href="shop/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500;1,6..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#f7f0e8; --cream2:#efe3d8; --card:#fffaf4; --ink:#2b1a21; --soft:#6f5a61;
-  --berry:#a8325a; --berry-d:#8c1239; --gold:#c9a24a; --line:#a8325a22;
   --serif:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;
   --body:"Figtree","Avenir Next",system-ui,sans-serif;
+  --on:#fff4ea; --soft:rgba(255,244,234,.74); --acc:#ffa3c0; --gold:#ffd58a;
+  --card:rgba(255,255,255,.09); --line:rgba(255,255,255,.2);
+  --btn:#fff4ea; --btn-on:#5a0f2c; --frame:#2a0d22;
+}
+body[data-theme="cream"]{
+  --on:#2f2420; --soft:#6d5d55; --acc:#6f8050; --gold:#b8863a;
+  --card:rgba(255,255,255,.6); --line:rgba(60,40,30,.16);
+  --btn:#3a2a24; --btn-on:#fff7ee; --frame:#3a2a24;
+}
+body[data-theme="tennis"]{
+  --on:#f4fbef; --soft:rgba(244,251,239,.76); --acc:#e4f24a; --gold:#e4f24a;
+  --card:rgba(255,255,255,.09); --line:rgba(255,255,255,.2);
+  --btn:#e4f24a; --btn-on:#12321d; --frame:#0b2014;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body{margin:0;color:var(--on);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;background:#3f1a6b;overflow-x:hidden;transition:color .6s}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+img{max-width:100%;display:block}
 
-header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+/* full-screen colour that changes with the look */
+.bg{position:fixed;inset:0;z-index:-2;opacity:0;transition:opacity .9s ease}
+.bg.berry{background:radial-gradient(120% 90% at 15% 0%,#a51a4b 0%,#8c1239 35%,#5a1763 70%,#3f1a6b 100%)}
+.bg.cream{background:radial-gradient(120% 90% at 15% 0%,#fbf6ef 0%,#f1e8dd 45%,#dfd2c4 100%)}
+.bg.tennis{background:radial-gradient(120% 90% at 15% 0%,#2f8a4f 0%,#1f6b3c 35%,#14472a 70%,#0d2817 100%)}
+body[data-theme="berry"] .bg.berry,body[data-theme="cream"] .bg.cream,body[data-theme="tennis"] .bg.tennis{opacity:1}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;position:relative;z-index:3}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
-.brand span{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--berry)}
-.ig{font-size:14px;font-weight:500;color:var(--soft);text-decoration:none;border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+.brand img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 0 1px var(--line)}
+.brand span{font-family:var(--serif);font-style:italic;font-size:22px}
+.ig{font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px)}
 
-.hero{text-align:center;padding:44px 0 34px}
-.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--berry);font-weight:600}
-h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,9vw,84px);line-height:1.02;letter-spacing:-.01em;margin:16px 0 18px}
-h1 em{color:var(--berry)}
-.hero p{max-width:520px;margin:0 auto;color:var(--soft);font-size:18px}
-.ticks{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:24px;padding:0;list-style:none}
-.ticks li{font-size:14px;font-weight:500;background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px}
+/* hero */
+.hero{position:relative;display:grid;gap:34px;align-items:center;padding:26px 0 70px}
+@media(min-width:940px){.hero{grid-template-columns:1.02fr 1fr;gap:40px;padding-top:10px;min-height:min(calc(100svh - 80px),780px)}}
+.ghost{position:absolute;right:-6%;top:-40px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(220px,44vw,560px);line-height:.8;color:var(--on);opacity:.07;pointer-events:none;user-select:none;z-index:0;transition:opacity .5s;white-space:nowrap}
+.copy{position:relative;z-index:2}.hero>*{min-width:0}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:600;transition:color .6s}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,6vw,76px);line-height:1;letter-spacing:-.012em;margin:16px 0 18px}
+h1 em{color:var(--acc);transition:color .6s}
+.sub{max-width:480px;color:var(--soft);font-size:18px;margin:0}
+.looks{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 22px}
+.looks button{font:600 15px var(--body);color:var(--on);background:var(--card);border:1px solid var(--line);padding:10px 18px 10px 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:9px;backdrop-filter:blur(8px);transition:transform .15s,background .3s,color .3s}
+.looks button:hover{transform:translateY(-1px)}
+.looks button i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.looks button[aria-pressed="true"]{background:var(--btn);color:var(--btn-on);border-color:transparent}
+.sw-berry{background:linear-gradient(135deg,#c2285f,#5a1763)}.sw-cream{background:linear-gradient(135deg,#f6eee4,#c9a98f)}.sw-tennis{background:linear-gradient(135deg,#e4f24a,#1f6b3c)}
+.cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{background:var(--btn);color:var(--btn-on);text-decoration:none;font-weight:600;font-size:17px;padding:16px 28px;border-radius:999px;white-space:nowrap;display:inline-block;transition:transform .15s,box-shadow .2s,background .6s,color .6s;box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 36px -14px rgba(0,0,0,.55)}
+.btn:focus-visible,.looks button:focus-visible,.ig:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.note{font-size:14px;color:var(--soft)}
 
-.grid{display:grid;gap:22px;grid-template-columns:1fr;padding:18px 0 10px}
+/* the product on a laptop and a phone */
+.stage{position:relative;z-index:2;padding:0 0 40px;transition:opacity .35s}
+.stage.swap{opacity:0}
+.lap{border-radius:18px;background:var(--frame);padding:10px 10px 12px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);transform:perspective(1400px) rotateY(-7deg) rotateX(3deg);transform-origin:left center;transition:background .6s}
+.lap .bar{display:flex;gap:6px;padding:2px 4px 9px}.lap .bar b{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28)}
+.lap .scr{border-radius:9px;overflow:hidden;aspect-ratio:16/10.4}
+.lap img{width:100%;height:100%;object-fit:cover;object-position:top}
+.phone{position:absolute;right:2%;bottom:0;width:31%;min-width:128px;border-radius:26px;background:var(--frame);padding:7px;box-shadow:0 30px 60px -20px rgba(0,0,0,.65);animation:bob 7s ease-in-out infinite;transition:background .6s}
+.phone .scr{border-radius:20px;overflow:hidden;aspect-ratio:9/18.6}
+.phone img{width:100%;animation:scrollp 26s ease-in-out infinite alternate}
+@keyframes scrollp{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(-51%)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.spark{position:absolute;width:26px;height:26px;z-index:3;animation:tw 3.6s ease-in-out infinite}
+.spark path{fill:var(--gold);transition:fill .6s}
+.spark.a{left:-8px;top:8%}.spark.b{right:36%;bottom:10px;width:18px;animation-delay:1.2s}.spark.c{right:4%;top:-14px;width:20px;animation-delay:2.1s}
+@keyframes tw{0%,100%{opacity:.25;scale:.7}50%{opacity:1;scale:1.1}}
+
+/* moving line of features */
+.marq{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin:0 -22px;white-space:nowrap}
+.marq div{display:inline-block;animation:mq 34s linear infinite;font-family:var(--serif);font-style:italic;font-size:24px}
+.marq span{margin:0 18px}.marq span:nth-child(even){color:var(--gold);font-style:normal;font-size:16px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:74px 0 0}
+.head{text-align:center;max-width:800px;margin:0 auto 34px}
+h2.t{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5.6vw,54px);line-height:1.05;margin:10px 0 12px}
+h2.t em{color:var(--acc);transition:color .6s}
+.head p{color:var(--soft);margin:0 auto;max-width:560px}
+
+/* a look inside */
+.bento{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:860px){.bento{grid-template-columns:5fr 3fr 4fr}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:12px 12px 16px;backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:12px;margin:0}
+.tile .im{border-radius:15px;overflow:hidden;flex:1;min-height:150px}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.tile figcaption{padding:0 6px;font-size:15px;color:var(--soft)}
+.tile figcaption b{display:block;color:var(--on);font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.2}
+.tile.w{grid-column:1/-1}.tile.w .im{min-height:0}
+.tile.w img{height:auto;object-fit:contain}
+.bento .t1{grid-column:1/-1}
+@media(min-width:860px){.bento .t1{grid-column:auto}}
+@media(max-width:859px){.tile.w .im{overflow-x:auto}.tile.w img{width:auto;height:150px;max-width:none}}
+
+/* the three products */
+.grid{display:grid;gap:20px;grid-template-columns:1fr}
 @media(min-width:860px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 40px -28px #8c123966}
-.shot{aspect-ratio:4/3;overflow:hidden;background:var(--cream2)}
-.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;backdrop-filter:blur(10px);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 30px 50px -30px rgba(0,0,0,.6)}
+.shot{aspect-ratio:4/3;overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform 6s ease}
+.card:hover .shot img{transform:scale(1.08)}
 .body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
-.tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--berry);font-weight:600}
-h2{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1;margin:0}
-h2 em{color:var(--berry)}
+.tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);font-weight:600;transition:color .6s}
+.card h3{font-family:var(--serif);font-weight:500;font-size:30px;line-height:1.1;margin:0}
+.card h3 em{color:var(--acc);transition:color .6s}
 .body p{margin:0;color:var(--soft);font-size:15.5px}
 .body ul{margin:4px 0 0;padding:0;list-style:none;font-size:15px}
 .body li{padding:5px 0 5px 22px;position:relative}
-.body li:before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.body li:before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--gold);transition:background .6s}
 .buy{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .price{font-family:var(--serif);font-size:34px;line-height:1}
 .price small{display:block;font-family:var(--body);font-size:12px;color:var(--soft);margin-top:4px}
-.btn{background:var(--berry);color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:14px 24px;border-radius:999px;white-space:nowrap;transition:background .15s,transform .15s}
-.btn:hover{background:var(--berry-d);transform:translateY(-1px)}
-.btn:focus-visible,.ig:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.buy .btn{font-size:16px;padding:14px 22px}
 
-.steps{margin:56px 0 0;padding:40px 26px;background:var(--cream2);border-radius:30px;text-align:center}
-.steps h3,.faq h3{font-family:var(--serif);font-weight:500;font-style:italic;font-size:34px;margin:0 0 26px;color:var(--berry)}
-.s3{display:grid;gap:22px;grid-template-columns:1fr}
-@media(min-width:760px){.s3{grid-template-columns:repeat(3,1fr)}}
-.n{font-family:var(--serif);font-style:italic;font-size:44px;color:var(--gold);line-height:1}
-.s3 b{display:block;margin:6px 0 4px;font-size:17px}
-.s3 span{color:var(--soft);font-size:15px}
+.steps{display:grid;gap:14px;grid-template-columns:1fr;text-align:center}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 20px;backdrop-filter:blur(10px)}
+.n{font-family:var(--serif);font-style:italic;font-size:50px;color:var(--gold);line-height:1;transition:color .6s}
+.steps b{display:block;margin:8px 0 4px;font-size:18px}
+.steps span{color:var(--soft);font-size:15px}
 
-.faq{max-width:720px;margin:56px auto 0}
-.faq h3{text-align:center}
+.faq{max-width:720px;margin:0 auto}
 details{border-top:1px solid var(--line);padding:16px 2px}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--berry);font-size:22px;line-height:1}
+summary:after{content:"+";color:var(--acc);font-size:22px;line-height:1}
 details[open] summary:after{content:"–"}
 details p{margin:10px 0 0;color:var(--soft);font-size:15.5px}
 
-footer{text-align:center;color:var(--soft);font-size:13.5px;padding:48px 0 40px}
-footer a{color:var(--berry)}
+.end{text-align:center;padding:90px 0 20px}
+.end h2{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(40px,8vw,84px);line-height:1;margin:0 0 26px}
+footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px}
+
+/* buy bar that follows on a phone */
+.stick{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 18px;border-radius:999px;background:var(--frame);color:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.6);transform:translateY(140%);transition:transform .4s,background .6s}
+.stick.on{transform:none}
+.stick span{font-size:14.5px;font-weight:500}.stick .btn{padding:11px 20px;font-size:15px;box-shadow:none}
+@media(min-width:860px){.stick{left:auto;right:24px;bottom:24px}}
+
+/* things rise into view while scrolling */
+.rise{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto!important}
+  .rise{opacity:1;transform:none}
+  .lap{transform:none}
+}
 </style>
 </head>
-<body>
+<body data-theme="berry">
+<div class="bg berry"></div><div class="bg cream"></div><div class="bg tennis"></div><div class="grain"></div>
+
 <div class="wrap">
 
 <header>
@@ -89,86 +184,106 @@ footer a{color:var(--berry)}
   <a class="ig" href="https://www.instagram.com/becomingherplan/">@becomingherplan</a>
 </header>
 
-<section class="hero" id="top">
-  <div class="eyebrow">2027 digital planners</div>
-  <h1>Plan the year<br>you <em>become her.</em></h1>
-  <p>One beautiful page for your day, your habits and your goals. It opens in your browser, on your phone and your laptop.</p>
-  <ul class="ticks">
-    <li>One-time payment</li>
-    <li>No app to install</li>
-    <li>Yours right after checkout</li>
-  </ul>
+<section class="hero" id="top" style="padding-top:26px">
+  <div class="ghost" id="ghost" aria-hidden="true">rich</div>
+
+  <div class="copy">
+    <div class="eyebrow" id="eyebrow">2027 planner · the berry look</div>
+    <h1 id="h1">Plan the year<br>you <em>become her.</em></h1>
+    <p class="sub" id="sub">One beautiful page for your day, your habits and your goals. It opens in your browser, on your phone and your laptop.</p>
+
+    <div class="looks" role="group" aria-label="Choose a look">
+      <button type="button" data-look="berry" aria-pressed="true"><i class="sw-berry"></i>Berry</button>
+      <button type="button" data-look="cream" aria-pressed="false"><i class="sw-cream"></i>Cream</button>
+      <button type="button" data-look="tennis" aria-pressed="false"><i class="sw-tennis"></i>Tennis</button>
+    </div>
+
+    <div class="cta">
+      <a class="btn" id="cta" href="https://buy.stripe.com/00w8wI8ghg8jeD12JZb3q00">Get Berry · $14</a>
+      <span class="note">One-time payment. Yours right after checkout.</span>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <svg class="spark a" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>
+    <svg class="spark b" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>
+    <svg class="spark c" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>
+    <div class="lap"><div class="bar"><b></b><b></b><b></b></div><div class="scr"><img id="desk" src="shop/berry-desk.jpg" alt="The planner open on a laptop"></div></div>
+    <div class="phone"><div class="scr"><img id="phone" src="shop/berry-phone.jpg" alt="The same planner on a phone"></div></div>
+  </div>
 </section>
 
-<section class="grid" id="shop">
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
-  <article class="card">
-    <div class="shot"><img src="shop/berry.jpg" alt="The 2027 planner in the berry look, showing today's plan, daily progress and a focus timer"></div>
-    <div class="body">
-      <div class="tag">2027 planner</div>
-      <h2>The <em>Berry</em> look</h2>
-      <p>Deep berry and plum. For the girl who wants her year to feel rich.</p>
-      <ul>
-        <li>Today, week, habits, goals and journal</li>
-        <li>Focus timer, sleep, water and mood check-in</li>
-        <li>Drag your plans around the week</li>
-      </ul>
-      <div class="buy">
-        <div class="price">$14<small>one-time</small></div>
-        <a class="btn" href="https://buy.stripe.com/00w8wI8ghg8jeD12JZb3q00">Get Berry</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="card">
-    <div class="shot"><img src="shop/cream.jpg" alt="The 2027 planner in the cream look, showing today's plan, daily progress and a focus timer"></div>
-    <div class="body">
-      <div class="tag">2027 planner</div>
-      <h2>The <em>Cream</em> look</h2>
-      <p>Warm cream, olive and clay. Calm, soft and easy on the eyes.</p>
-      <ul>
-        <li>Today, week, habits, goals and journal</li>
-        <li>Focus timer, sleep, water and mood check-in</li>
-        <li>Drag your plans around the week</li>
-      </ul>
-      <div class="buy">
-        <div class="price">$14<small>one-time</small></div>
-        <a class="btn" href="https://buy.stripe.com/5kQaEQeEF3lxeD170fb3q01">Get Cream</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="card">
-    <div class="shot"><img src="shop/tennis.jpg" alt="The tennis tracker, showing the next tournament, weekly focus and season goals"></div>
-    <div class="body">
-      <div class="tag">For tennis players</div>
-      <h2>The <em>Tennis</em> tracker</h2>
-      <p>For players a few years in who want to see their game grow.</p>
-      <ul>
-        <li>Tournaments, matches and scores</li>
-        <li>Coaching, gym, recovery and solo practice</li>
-        <li>Your focus for the week and the season</li>
-      </ul>
-      <div class="buy">
-        <div class="price">$24<small>one-time</small></div>
-        <a class="btn" href="https://buy.stripe.com/fZu3co5459JV3Yn2JZb3q02">Get Tennis</a>
-      </div>
-    </div>
-  </article>
-
+<section id="inside">
+  <div class="head rise">
+    <div class="eyebrow">a look inside</div>
+    <h2 class="t" id="in-h">Your whole day, <em>on one page.</em></h2>
+    <p id="in-p">Everything sits together, so you open one page in the morning and know what today is about.</p>
+  </div>
+  <div class="bento">
+    <figure class="tile t1 rise"><div class="im"><img id="t1" src="shop/berry-t1.jpg" alt="" loading="lazy"></div><figcaption><b id="c1b">Today's plan</b><span id="c1s">Times, tags and a week you can drag around.</span></figcaption></figure>
+    <figure class="tile rise"><div class="im"><img id="t2" src="shop/berry-t2.jpg" alt="" loading="lazy"></div><figcaption><b id="c2b">Daily progress</b><span id="c2s">One ring that fills as you go.</span></figcaption></figure>
+    <figure class="tile rise"><div class="im"><img id="t3" src="shop/berry-t3.jpg" alt="" loading="lazy"></div><figcaption><b id="c3b">Focus and mood</b><span id="c3s">A timer for deep work and a quick check-in.</span></figcaption></figure>
+    <figure class="tile w rise"><div class="im"><img id="t4" src="shop/berry-t4.jpg" alt="" loading="lazy"></div><figcaption><b id="c4b">Habits, sleep and water</b><span id="c4s">Tap to tick them off. Small things, every day.</span></figcaption></figure>
+  </div>
 </section>
 
-<section class="steps">
-  <h3>How it works</h3>
-  <div class="s3">
-    <div><div class="n">1</div><b>Pick your look</b><span>Choose the planner that feels like you and pay once.</span></div>
-    <div><div class="n">2</div><b>It opens right away</b><span>After checkout your planner opens in your browser. Save the page to come back to it.</span></div>
-    <div><div class="n">3</div><b>Make it yours</b><span>Add it to your phone's home screen and start planning your day.</span></div>
+<section id="shop">
+  <div class="head rise">
+    <div class="eyebrow">choose yours</div>
+    <h2 class="t">Three pages. <em>Pick your look.</em></h2>
+    <p>Pay once and it opens right away. No subscription and nothing to install.</p>
+  </div>
+  <div class="grid">
+
+    <article class="card rise" data-look="berry">
+      <div class="shot"><img src="shop/berry.jpg" alt="The 2027 planner in the berry look" loading="lazy"></div>
+      <div class="body">
+        <div class="tag">2027 planner</div>
+        <h3>The <em>Berry</em> look</h3>
+        <p>Deep berry and plum. For the girl who wants her year to feel rich.</p>
+        <ul><li>Today, week, habits, goals and journal</li><li>Focus timer, sleep, water and mood check-in</li><li>Drag your plans around the week</li></ul>
+        <div class="buy"><div class="price">$14<small>one-time</small></div><a class="btn" href="https://buy.stripe.com/00w8wI8ghg8jeD12JZb3q00">Get Berry</a></div>
+      </div>
+    </article>
+
+    <article class="card rise" data-look="cream">
+      <div class="shot"><img src="shop/cream.jpg" alt="The 2027 planner in the cream look" loading="lazy"></div>
+      <div class="body">
+        <div class="tag">2027 planner</div>
+        <h3>The <em>Cream</em> look</h3>
+        <p>Warm cream, olive and clay. Calm, soft and easy on the eyes.</p>
+        <ul><li>Today, week, habits, goals and journal</li><li>Focus timer, sleep, water and mood check-in</li><li>Drag your plans around the week</li></ul>
+        <div class="buy"><div class="price">$14<small>one-time</small></div><a class="btn" href="https://buy.stripe.com/5kQaEQeEF3lxeD170fb3q01">Get Cream</a></div>
+      </div>
+    </article>
+
+    <article class="card rise" data-look="tennis">
+      <div class="shot"><img src="shop/tennis.jpg" alt="The tennis tracker" loading="lazy"></div>
+      <div class="body">
+        <div class="tag">For tennis players</div>
+        <h3>The <em>Tennis</em> tracker</h3>
+        <p>For players a few years in who want to see their game grow.</p>
+        <ul><li>Tournaments, matches and scores</li><li>Coaching, gym, recovery and solo practice</li><li>Your focus for the week and the season</li></ul>
+        <div class="buy"><div class="price">$24<small>one-time</small></div><a class="btn" href="https://buy.stripe.com/fZu3co5459JV3Yn2JZb3q02">Get Tennis</a></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="head rise"><div class="eyebrow">how it works</div><h2 class="t">Yours in <em>a minute.</em></h2></div>
+  <div class="steps">
+    <div class="rise"><div class="n">1</div><b>Pick your look</b><span>Choose the page that feels like you and pay once.</span></div>
+    <div class="rise"><div class="n">2</div><b>It opens right away</b><span>After checkout it opens in your browser. Save the page to come back to it.</span></div>
+    <div class="rise"><div class="n">3</div><b>Make it yours</b><span>Add it to your phone's home screen and start planning your day.</span></div>
   </div>
 </section>
 
 <section class="faq">
-  <h3>Good to know</h3>
+  <div class="head rise"><div class="eyebrow">good to know</div><h2 class="t">Before <em>you buy.</em></h2></div>
   <details><summary>Is this an app or a PDF?</summary><p>Neither. It is a page that opens in your browser, like Safari or Chrome. Nothing to install, and you can tick things off and type in it.</p></details>
   <details><summary>Does it work on my phone and my laptop?</summary><p>Yes, it works on both. What you fill in is saved on the device you are using, so your phone and your laptop each keep their own entries.</p></details>
   <details><summary>Is it a subscription?</summary><p>No. You pay once and that is it.</p></details>
@@ -176,10 +291,72 @@ footer a{color:var(--berry)}
   <details><summary>I have a question</summary><p>Send a message on Instagram to <a href="https://www.instagram.com/becomingherplan/">@becomingherplan</a>.</p></details>
 </section>
 
-<footer>
-  becoming her · digital planners · <a href="https://www.instagram.com/becomingherplan/">Instagram</a>
-</footer>
+<div class="end rise">
+  <h2 id="end-h">This is your year.</h2>
+  <a class="btn" id="cta2" href="https://buy.stripe.com/00w8wI8ghg8jeD12JZb3q00">Get Berry · $14</a>
+</div>
+
+<footer>becoming her · digital planners · <a href="https://www.instagram.com/becomingherplan/">Instagram</a></footer>
 
 </div>
+
+<div class="stick" id="stick"><span id="stick-t">The Berry look · $14</span><a class="btn" id="cta3" href="https://buy.stripe.com/00w8wI8ghg8jeD12JZb3q00">Get it</a></div>
+
+<script>
+(function(){
+  var L={
+    berry:{ghost:'rich',color:'#8c1239',eyebrow:'2027 planner · the berry look',
+      h1:'Plan the year<br>you <em>become her.</em>',
+      sub:'One beautiful page for your day, your habits and your goals. It opens in your browser, on your phone and your laptop.',
+      cta:'Get Berry · $14',stick:'The Berry look · $14',url:'https://buy.stripe.com/00w8wI8ghg8jeD12JZb3q00',end:'This is your year.',
+      inh:'Your whole day, <em>on one page.</em>',inp:'Everything sits together, so you open one page in the morning and know what today is about.',
+      caps:[["Today's plan",'Times, tags and a week you can drag around.'],['Daily progress','One ring that fills as you go.'],['Focus and mood','A timer for deep work and a quick check-in.'],['Habits, sleep and water','Tap to tick them off. Small things, every day.']],
+      marq:["today's plan",'habits','goals','journal','focus timer','sleep','water','mood check-in','week view']},
+    tennis:{ghost:'game',color:'#1f6b3c',eyebrow:'tennis tracker · for serious players',
+      h1:'Track the season<br>you <em>level up.</em>',
+      sub:'Tournaments, matches, coaching, gym and recovery on one page. Made for players a few years in who want to see their game grow.',
+      cta:'Get Tennis · $24',stick:'The Tennis tracker · $24',url:'https://buy.stripe.com/fZu3co5459JV3Yn2JZb3q02',end:'This is your season.',
+      inh:'Your whole season, <em>on one page.</em>',inp:'See what is coming, what you played and what to work on next, without digging through notes.',
+      caps:[['Next tournament','A countdown, plus everything you have entered.'],['Your rating','Watch singles and doubles move over time.'],['Your game','Score every shot and write the one thing to work on.'],['This week','Court hours, matches, gym and recovery at a glance.']],
+      marq:['tournaments','match scores','rating','coaching','hitting partners','gym','recovery','solo practice','season goals']}
+  };
+  L.cream=Object.assign({},L.berry,{ghost:'soft',color:'#f4ede4',eyebrow:'2027 planner · the cream look',cta:'Get Cream · $14',stick:'The Cream look · $14',url:'https://buy.stripe.com/5kQaEQeEF3lxeD170fb3q01'});
+
+  var $=function(id){return document.getElementById(id)},stage=$('stage'),cur='berry',auto=true,timer;
+  function marq(a){var s='';for(var r=0;r<2;r++)a.forEach(function(w){s+='<span>'+w+'</span><span>✦</span>'});$('marq').innerHTML=s}
+  function set(k){
+    if(k===cur)return; cur=k; var d=L[k];
+    document.body.dataset.theme=k;
+    document.querySelector('meta[name=theme-color]').content=d.color;
+    document.querySelectorAll('.looks button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.look===k)});
+    $('eyebrow').textContent=d.eyebrow; $('h1').innerHTML=d.h1; $('sub').textContent=d.sub; $('ghost').textContent=d.ghost;
+    ['cta','cta2'].forEach(function(i){$(i).textContent=d.cta;$(i).href=d.url}); $('cta3').href=d.url; $('stick-t').textContent=d.stick; $('end-h').textContent=d.end;
+    $('in-h').innerHTML=d.inh; $('in-p').textContent=d.inp;
+    d.caps.forEach(function(c,i){$('c'+(i+1)+'b').textContent=c[0];$('c'+(i+1)+'s').textContent=c[1];$('t'+(i+1)).src='shop/'+k+'-t'+(i+1)+'.jpg'});
+    marq(d.marq);
+    stage.classList.add('swap');
+    setTimeout(function(){$('desk').src='shop/'+k+'-desk.jpg';$('phone').src='shop/'+k+'-phone.jpg';stage.classList.remove('swap')},350);
+  }
+  marq(L.berry.marq);
+  var h=location.hash.slice(1); if(L[h]){auto=false;set(h)}
+  function stop(){auto=false;clearInterval(timer)}
+  document.querySelectorAll('.looks button').forEach(function(b){b.addEventListener('click',function(){stop();set(b.dataset.look)})});
+  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mouseenter',function(){stop();set(c.dataset.look)})});
+
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!calm){
+    ['cream','tennis'].forEach(function(k){['desk','phone'].forEach(function(s){new Image().src='shop/'+k+'-'+s+'.jpg'})});
+    var order=['berry','cream','tennis'];
+    timer=setInterval(function(){if(auto&&scrollY<200)set(order[(order.indexOf(cur)+1)%3])},6500);
+    addEventListener('scroll',function(){var y=scrollY;$('ghost').style.transform='translateY('+(y*.25)+'px)'},{passive:true});
+  }
+  addEventListener('scroll',function(){$('stick').classList.toggle('on',scrollY>innerHeight*.7)},{passive:true});
+
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rise').forEach(function(el,i){el.style.transitionDelay=(i%3*90)+'ms';io.observe(el)});
+  }else document.querySelectorAll('.rise').forEach(function(el){el.classList.add('in')});
+})();
+</script>
 </body>
 </html>
