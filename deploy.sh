@@ -17,6 +17,13 @@ PY
 put ../planner-product/index.html planner-berry/index.html
 put ../planner-product/soft.html planner-cream/index.html
 put ../tennis-tracker/index.html tennis-tracker/index.html
+# the new planners (made in the Claude app, copies kept in src-new/)
+mkdir -p life-planner tennis-planner health-planner
+put src-new/life/index.html life-planner/index.html
+put src-new/tennis/index.html tennis-planner/index.html
+put src-new/health/index.html health-planner/index.html
+cp src-new/tennis/base.js tennis-planner/base.js
+cp src-new/health/base.js health-planner/base.js
 touch .nojekyll
 cp home.html index.html
 git add -A

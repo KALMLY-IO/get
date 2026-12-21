@@ -229,10 +229,54 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
   </div>
 </section>
 
+<section id="new">
+  <div class="head rise">
+    <div class="eyebrow">new for 2027</div>
+    <h2 class="t">The new <em>planners.</em></h2>
+    <p>Three fresh pages: one for your life, one for your game and one for your body. Pay once and it opens right away.</p>
+  </div>
+  <div class="grid">
+
+    <article class="card rise">
+      <div class="shot"><img src="shop/p-life.jpg" alt="The 2027 life planner" loading="lazy"></div>
+      <div class="body">
+        <div class="tag">New · 2027 planner</div>
+        <h3>The <em>Life</em> planner</h3>
+        <p>Soft pastels and a whole year in one place. Type your plans your way and it sorts them for you.</p>
+        <ul><li>Today, week, month and year</li><li>Habits, goals with a monthly check-in, journal</li><li>Vision board, life wheel, mood and water</li></ul>
+        <div class="buy"><div class="price">$19<small>one-time</small></div><a class="btn" href="https://buy.stripe.com/4gMeV6cwxbS3eD184jb3q03">Get Life</a></div>
+      </div>
+    </article>
+
+    <article class="card rise">
+      <div class="shot"><img src="shop/p-tennisplanner.jpg" alt="The tennis planner" loading="lazy"></div>
+      <div class="body">
+        <div class="tag">New · for tennis players</div>
+        <h3>The <em>Tennis</em> planner</h3>
+        <p>The page is the court. Pick clay, grass or hard and everything changes colour with it.</p>
+        <ul><li>Plan your week of practice</li><li>Log matches and see your record per surface</li><li>Rate eight skills, set goals, track your gear</li></ul>
+        <div class="buy"><div class="price">$24<small>one-time</small></div><a class="btn" href="https://buy.stripe.com/6oU00cdABe0bbqPfwLb3q04">Get Tennis</a></div>
+      </div>
+    </article>
+
+    <article class="card rise">
+      <div class="shot"><img src="shop/p-health.jpg" alt="The health planner" loading="lazy"></div>
+      <div class="body">
+        <div class="tag">New · health</div>
+        <h3>The <em>Health</em> planner</h3>
+        <p>Your sleep, movement, food and care in one calm dashboard, with rings that fill through the day.</p>
+        <ul><li>Sleep, water, movement and mood</li><li>Training plan and meals with macros</li><li>Body numbers, appointments and notes</li></ul>
+        <div class="buy"><div class="price">$19<small>one-time</small></div><a class="btn" href="https://buy.stripe.com/dRm5kw401aNZeD1ckzb3q05">Get Health</a></div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
 <section id="shop">
   <div class="head rise">
-    <div class="eyebrow">choose yours</div>
-    <h2 class="t">Three pages. <em>Pick your look.</em></h2>
+    <div class="eyebrow">the first collection</div>
+    <h2 class="t">The originals. <em>Pick your look.</em></h2>
     <p>Pay once and it opens right away. No subscription and nothing to install.</p>
   </div>
   <div class="grid">
@@ -341,7 +385,7 @@ footer{text-align:center;color:var(--soft);font-size:13.5px;padding:40px 0 110px
   var h=location.hash.slice(1); if(L[h]){auto=false;set(h)}
   function stop(){auto=false;clearInterval(timer)}
   document.querySelectorAll('.looks button').forEach(function(b){b.addEventListener('click',function(){stop();set(b.dataset.look)})});
-  document.querySelectorAll('.card').forEach(function(c){c.addEventListener('mouseenter',function(){stop();set(c.dataset.look)})});
+  document.querySelectorAll('.card').forEach(function(c){if(c.dataset.look)c.addEventListener('mouseenter',function(){stop();set(c.dataset.look)})});
 
   var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(!calm){
